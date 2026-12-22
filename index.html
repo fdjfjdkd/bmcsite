@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Mesa Classic</title>
+<style>
+/* Вся геометрия в единицах экрана 640x480: 1 единица = var(--u) */
+:root{--u:min(calc(100vw/640),calc(100vh/480));--trebuc:"Trebuchet MS","Fira Sans",sans-serif;--arial:Arial,"Liberation Sans",Helvetica,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;cursor:url("img/cursor.png") 0 0,default!important}
+[hidden]{display:none!important}
+html,body{height:100%;background:#000;overflow:hidden;color:#7f7f7f}
+body{font:calc(11*var(--u))/1.35 var(--arial);user-select:none;-webkit-user-select:none}
+#bg{position:fixed;inset:0;background:#000 url("img/bg.webp") center/cover}
+#logo{position:fixed;left:0;top:calc(50% - 175*var(--u));width:100%;height:calc(100*var(--u));pointer-events:none}
+#stage{position:absolute;left:50%;top:50%;width:calc(640*var(--u));height:calc(480*var(--u));transform:translate(-50%,-50%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:default;text-align:left}
+a{color:#f0b450}
+
+/* кнопка меню: янтарный текст, мгновенное жёлтое свечение, угасание 0.45 с */
+.b{position:relative;display:block;font:bold calc(16*var(--u))/calc(32*var(--u)) var(--trebuc);letter-spacing:0;color:#eeb352;white-space:nowrap;outline:0}
+.b u{text-decoration-thickness:max(1px,calc(1*var(--u)));text-underline-offset:calc(2*var(--u))}
+.b i{position:absolute;left:0;top:0;font-style:normal;color:#fff34a;opacity:0;transition:opacity .45s linear;pointer-events:none;
+ text-shadow:0 0 calc(1*var(--u)) #ffe000,0 0 calc(2.5*var(--u)) #ffb400,0 0 calc(4*var(--u)) #d88a00}
+.b.on i,.b:hover i,.b:focus-visible i{opacity:1;transition:none}
+.b.down{color:#1c0f00;text-shadow:0 0 calc(1.5*var(--u)) #ff9a1e,0 0 calc(1.5*var(--u)) #c86400}
+.b.down i{opacity:0!important}
+.b:disabled{color:#3b2a12}.b:disabled i{display:none}
+
+#main .row{position:absolute;left:0;right:0;height:calc(32*var(--u))}
+#main .b{position:absolute;left:calc(75*var(--u))}
+#main .row span{position:absolute;left:calc(236*var(--u));line-height:calc(32*var(--u));white-space:nowrap}
+#ver{position:fixed;right:calc(20*var(--u));bottom:calc(7*var(--u));color:#6a5530;font-size:calc(10*var(--u))}
+#win{position:fixed;right:calc(9*var(--u));top:calc(10*var(--u));display:flex;gap:calc(2*var(--u));padding:calc(2*var(--u));background:#5a5a5a}
+#win button{width:calc(16*var(--u));height:calc(15*var(--u));background:#000;position:relative}
+#win svg{position:absolute;inset:0;width:100%;height:100%}
+#win button:hover,#win button:focus-visible{background:#4f3313;outline:0}
+
+/* заголовок раздела */
+#title{position:absolute;left:0;top:0;transform-origin:0 0;font:bold calc(46*var(--u))/calc(56*var(--u)) var(--trebuc);white-space:nowrap;pointer-events:none;
+ color:#ffc400;filter:blur(calc(1.9*var(--u)));will-change:transform;
+ text-shadow:0 0 calc(2*var(--u)) #ff8c00,0 0 calc(3*var(--u)) #ff7a00,0 0 calc(7*var(--u)) #b34a00}
+#title.fly{color:#f0dc1e;filter:blur(calc(3*var(--u)))}
+
+/* подменю */
+.side{position:absolute;left:calc(20*var(--u));top:calc(137*var(--u))}
+.side .gap{height:calc(32*var(--u))}
+.head{position:absolute;left:calc(146*var(--u));right:calc(20*var(--u));top:calc(139*var(--u));color:#e8e8e8;line-height:calc(16*var(--u))}
+.box{position:absolute;left:calc(142*var(--u));top:calc(156*var(--u));width:calc(479*var(--u));height:calc(289*var(--u));border:calc(2*var(--u)) solid #3a3a3a;background:#000;overflow:auto;scrollbar-color:#5a5a5a #000;scrollbar-width:thin}
+.box:focus-visible{outline:0;border-color:#777}
+.cols{display:grid;padding:0 calc(3*var(--u));line-height:calc(15*var(--u))}
+.rec{display:block;width:100%;color:#cf7f4c}
+.rec .cols>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec small{display:block;font-size:1em;padding:0 calc(3*var(--u));line-height:calc(15*var(--u));color:#c8c8c8}
+.rec.sel{background:#4f3313;color:#ffc02e}
+.rec:focus-visible{outline:calc(1*var(--u)) solid #a8742c;outline-offset:calc(-1*var(--u))}
+.txt{padding:calc(9*var(--u)) calc(11*var(--u));color:#c8c8c8;line-height:1.5;user-select:text;-webkit-user-select:text}
+.txt p,.txt ol,.txt ul{margin-bottom:calc(9*var(--u));max-width:62ch}.txt ol,.txt ul{padding-left:1.5em}.txt ul{list-style:"- "}.txt li{margin-bottom:.35em}
+.txt b{color:#ffc02e;font-weight:normal}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(7*var(--u));padding:calc(7*var(--u))}
+.tile{min-width:0;color:#cf7f4c}
+.tile span{display:block;aspect-ratio:16/9;border:calc(1*var(--u)) solid #3a3a3a;background:#0d0d0d;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile em{display:block;font-style:normal;line-height:calc(16*var(--u));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.sel em{color:#ffc02e}.tile:hover,.tile:focus-visible{color:#fff34a;outline:0}.tile:hover span,.tile:focus-visible span{border-color:#ffb400;box-shadow:0 0 calc(4*var(--u)) #b36b00}
+.tile.miss img{display:none}
+.post p,.post div{max-width:none;margin-bottom:calc(6*var(--u))}
+.post img{max-width:100%;height:auto;vertical-align:middle}.post h1,.post h2,.post h3{color:#ffc02e;font:bold calc(15*var(--u))/1.3 var(--trebuc);margin:calc(10*var(--u)) 0 calc(6*var(--u))}
+.post hr{border:0;border-top:1px solid #3a3a3a;margin:calc(10*var(--u)) 0}
+.post .vid{position:relative;display:inline-block;width:49%;border:1px solid #5a5a5a;margin:2px 0}.post .vid img{width:100%;display:block}
+.post .vid::after{content:"Play video";position:absolute;left:0;bottom:0;background:#000;color:#ffc02e;padding:.2em .6em}
+.shot{width:100%;height:100%;object-fit:contain;display:block}
+.none{height:100%;display:grid;place-items:center;text-align:center;color:#7f7f7f}
+
+#dlg,#off{position:fixed;inset:0}
+#dlg>div{position:absolute;left:50%;top:50%;width:calc(320*var(--u));height:calc(156*var(--u));transform:translate(-50%,-50%);background:#383838;border:1px solid #555}
+#dlg p{text-align:center;margin-top:calc(18*var(--u));font:bold calc(13*var(--u)) var(--arial);color:#ffb52e}
+#dlg nav{position:absolute;bottom:calc(8*var(--u));left:0;right:0;display:flex;justify-content:center;gap:calc(60*var(--u))}
+#off{background:#000;width:100%;text-align:center}
+#task{position:fixed;left:calc(9*var(--u));bottom:calc(9*var(--u));padding:0 calc(10*var(--u));background:#000;border:calc(2*var(--u)) solid #5a5a5a}
+#full{position:fixed;inset:0;width:100%;height:100%;background:#000}
+
+/* телефон */
+@media (max-aspect-ratio:1/1){
+ :root{--u:calc(100vw/330)}
+ #stage{width:100%;height:100%}#logo{top:calc(55*var(--u))}
+ #main .row{height:calc(52*var(--u))}#main .b{left:calc(26*var(--u))}
+ #main .row span{left:calc(26*var(--u));top:calc(24*var(--u));line-height:calc(18*var(--u))}
+ #title{font-size:calc(38*var(--u))}
+ .side{left:calc(16*var(--u));right:calc(16*var(--u));top:auto;bottom:calc(20*var(--u));display:flex;flex-wrap:wrap;column-gap:calc(22*var(--u))}.side .gap{display:none}
+ .side .b{line-height:calc(40*var(--u))}
+ .head{left:calc(12*var(--u));right:calc(12*var(--u))}
+ .box{left:calc(8*var(--u));width:calc(314*var(--u));height:auto;bottom:calc(112*var(--u))}
+ #dlg>div{width:calc(290*var(--u))}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="logo" aria-hidden="true"></canvas>
+<main id="stage">
+  <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Black Mesa Classic</h1>
+  <nav id="main"></nav>
+  <section id="page" hidden></section>
+  <div id="title" hidden></div>
+</main>
+<div id="ver"></div>
+<div id="win">
+  <button id="min" aria-label="Minimize menu"><svg viewBox="0 0 16 15"><path d="M4 10h8v2H4z" fill="#ff9c1a"/></svg></button>
+  <button id="close" aria-label="Quit"><svg viewBox="0 0 16 15"><path d="M4.5 4l7 7m0-7l-7 7" stroke="#ff9c1a" stroke-width="2.6"/></svg></button>
+</div>
+<button id="task" class="b" hidden></button>
+<div id="dlg" role="dialog" aria-modal="true" aria-label="Quit" hidden><div><p>Quit Black Mesa: Classic?</p><nav></nav></div></div>
+<button id="off" aria-label="Return to menu" hidden>Click to return</button>
+<button id="full" aria-label="Close picture" hidden></button>
+
+<script src="content/blog.js"></script>
+<script src="content/shots.js"></script>
+<script>
+/* ================= НАСТРОЙКИ: меняйте только здесь ================= */
+const CFG = {
+  version: "",                 // подпись в углу
+  // ЗВУКИ: замените файл в папке sounds или впишите здесь другое имя; "" = без звука
+  sounds: {
+    open:  "sounds/launch_selectmenu.wav",  // клик по пункту главного меню + полёт заголовка
+    press: "sounds/launch_select2.wav",     // любая кнопка внутри раздела
+    back:  "sounds/launch_dnmenu1.wav",     // возврат в меню (Done, Esc)
+    up:    "sounds/launch_upmenu1.wav",     // разворот картинки на весь экран, показ свёрнутого меню
+    move:  "sounds/launch_select1.wav",     // стрелки и выбор строки в списке
+  },
+  about: "<p><b>Black Mesa: Classic</b> brings the scale and detail of the Black Mesa remake back to the original Half-Life engine. Classic style, new visuals, effects and mechanics, and it still aims to run on a low-end PC.</p>",
+  // блог: новые записи сверху; html = текст записи
+  blog: [
+    {"name": "2026 Spring Update", "date": "May 3, 2026", "url": "https://www.moddb.com/mods/bm-classic/news/black-mesa-classic-2026-spring-update", "info": "New codebase, smarter enemies, dynamic shadows, Patreon", "html": "<p>A year of work in one report: code, renderer, maps, models, sound.<\/p><ul><li><b>Enemies.<\/b> Human Grunts fire on the move and strafe, using code adapted with help from Magic Nipples. Vortigaunts strafe too. Alien Grunts charge, jump and shoot while running.<\/li><li><b>Renderer.<\/b> Dynamic shadows are in, and the effects were rebuilt to match.<\/li><li><b>Maps.<\/b> Progress on Black Mesa Inbound, Unforeseen Consequences, Office Complex and Blast Pit, each with its own ambience.<\/li><li><b>Models.<\/b> Weapons, HEV hands and NPCs are being redone in one style between HD and LD.<\/li><li><b>Voices.<\/b> Live actors rather than AI, chosen after asking the Discord. Kleiner and Eli can already be heard.<\/li><li><b>Support.<\/b> A Patreon is open to help bring the mod to Steam.<\/li><\/ul>"},
+    {"name": "Spring Update", "date": "Mar 29, 2025", "url": "https://www.moddb.com/mods/bm-classic/news/black-mesa-classic-spring-update", "info": "Own renderer, six-chapter demo plan", "html": "<p>The mod now has its own client-side renderer, written by Meetem. Complex maps run 1.5 to 2 times faster.<\/p><ul><li><b>In the renderer:<\/b> GPU skinning, fog, dynamic lights, 3D sky, water, new decals, beams, particles and sprites.<\/li><li><b>Planned after the demo:<\/b> light probes, shadow maps, studio decals.<\/li><li><b>Next demo:<\/b> up to six chapters, from Black Mesa Inbound to Blast Pit, with 3D menu backgrounds and chapter select.<\/li><li><b>Fixes:<\/b> the GameUI.dll protection behind many crashes is gone. Office Complex and We've Got Hostiles were reworked.<\/li><li><b>Addons:<\/b> community addons will be supported. The first official one is a soundtrack by Teggy.<\/li><\/ul>"},
+    {"name": "Office Complex Demo", "date": "Jan 19, 2024", "url": "https://www.moddb.com/mods/bm-classic/news/black-mesa-classic-office-complex-demo", "info": "Second demo: the whole Office Complex chapter", "html": "<p>The second demo covers all of Office Complex, following the Black Mesa layout with extra rooms and secrets.<\/p><ul><li><b>Look.<\/b> Textures return to the Half-Life originals plus custom ones. Models mix LD and HD.<\/li><li><b>Engine.<\/b> Trinity Render was dropped over bugs. The mod moved to SteamHL25 with SoloKiller code, so Xash3D may not be supported.<\/li><li><b>Settings.<\/b> A new Advanced Menu covers shadows, stamina and weapon sway.<\/li><li><b>Video.<\/b> LambdaGeneration played an early build on YouTube.<\/li><\/ul>"},
+    {"name": "We Got Hostiles Demo is out!", "date": "Jul 4, 2022", "url": "https://www.moddb.com/mods/bm-classic/news/black-mesa-classic-we-got-hostiles-demo-is-out", "info": "First public demo", "html": "<p>The first public demo: the full We've Got Hostiles chapter with the team's own weapons and enemies. It aims to differ from both Half-Life and Black Mesa, and parts are still unfinished.<\/p><p>The team was short of people at the time and invited new members.<\/p>"},
+    {"name": "BMC Announcement and Demo!", "date": "Jun 30, 2022", "url": "https://www.moddb.com/mods/bm-classic/news/bmc-announcement-and-demo", "info": "Demo date and progress on three chapters", "html": "<p>Announces the first demo for July 4. Work was under way on Blast Pit (about half done), Office Complex and Anomalous Materials, and on the weapons.<\/p><p>After several departures, the team was looking for programmers, modelers, mappers and animators.<\/p>"},
+    {"name": "2021 Q1 Update", "date": "Mar 17, 2021", "url": "https://www.moddb.com/mods/bm-classic/news/black-mesa-classic-2021-q1-update", "info": "HD model pack, new maps, sprinting", "html": "<ul><li><b>Models.<\/b> An HD pack inspired by the PS2 version joins the standard models, and players can choose.<\/li><li><b>Maps.<\/b> New areas for Anomalous Materials, We've Got Hostiles and Blast Pit.<\/li><li><b>Code.<\/b> Sprinting, camera movement, AI work and glow.<\/li><\/ul>"},
+    {"name": "Black Mesa: Classic is officially back!", "date": "Jan 16, 2021", "url": "https://www.moddb.com/mods/bm-classic/news/black-mesa-classic-is-officially-back", "info": "Development resumes, first new models", "html": "<ul><li><b>Models.<\/b> Detailed textures, new animations and varied guards. Zombies now wear a real headcrab model over a visible head.<\/li><li><b>Maps.<\/b> Black Mesa layouts are being rebuilt in GoldSrc.<\/li><li><b>Page.<\/b> The ModDB page got a new design.<\/li><\/ul>"},
+    {"name": "This Week In Mods: March 31 2019", "date": "Mar 31, 2019", "url": "https://www.moddb.com/mods/bm-classic/features/this-week-in-mods-march-31-2019", "info": "ModDB weekly roundup", "html": "<p>A weekly ModDB editorial roundup listed on the mod's page.<\/p>"},
+    {"name": "This Week In Mods: March 24 2019", "date": "Mar 24, 2019", "url": "https://www.moddb.com/mods/bm-classic/features/this-week-in-mods-march-24-2019", "info": "ModDB weekly roundup", "html": "<p>A weekly ModDB editorial roundup listed on the mod's page.<\/p>"},
+  ],
+  // src: адрес картинки или "screens/01.jpg"
+  shots: [
+    {"name": "Anomalous Materials 1", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Anomalous_Materials_-_1.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-anomalous-materials-1"},
+    {"name": "Anomalous Materials 2", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Anomalous_Materials_-_2.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-anomalous-materials-2"},
+    {"name": "Anomalous Materials 3", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Anomalous_Materials_-_3.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-anomalous-materials-3"},
+    {"name": "Unforeseen Consequences 1", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Unforeseen_Consequences_-_1.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-unforeseen-consequences-1"},
+    {"name": "Office Complex 1", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Office_Complex_-_1.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-office-complex-11"},
+    {"name": "Office Complex 2", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Office_Complex_-_2.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-office-complex-21"},
+    {"name": "Office Complex 3", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Office_Complex_-_3.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-office-complex-31"},
+    {"name": "We've Got Hostiles 1", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Weve_Got_Hostiles_-_1.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-weve-got-hostiles-1"},
+    {"name": "We've Got Hostiles 2", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Weve_Got_Hostiles_-_2.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-weve-got-hostiles-2"},
+    {"name": "We've Got Hostiles 3", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Weve_Got_Hostiles_-_3.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-weve-got-hostiles-3"},
+    {"name": "Blast Pit 1", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Blast_Pit_-_1.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-blast-pit-1"},
+    {"name": "Blast Pit 2", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Blast_Pit_-_2.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-blast-pit-2"},
+    {"name": "Blast Pit 3", "type": "Map", "src": "https://media.moddb.com/images/mods/1/38/37662/Black_Mesa_Classic_Blast_Pit_-_3.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-blast-pit-3"},
+    {"name": "Animated 3D background", "type": "Menu", "src": "https://media.moddb.com/images/mods/1/38/37662/hl_nHS1xofztl.gif", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-animated-3d-background"},
+    {"name": "Advanced settings", "type": "Menu", "src": "https://media.moddb.com/images/mods/1/38/37662/regameui.gif", "page": "https://www.moddb.com/mods/bm-classic/images/advanced-settings-look"},
+    {"name": "MP5", "type": "In-game", "src": "https://media.moddb.com/images/mods/1/38/37662/image5556555.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-in-game-mp5"},
+    {"name": "Shotgun", "type": "In-game", "src": "https://media.moddb.com/images/mods/1/38/37662/image_10.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-in-game-shotgun"},
+    {"name": "Crowbar", "type": "In-game", "src": "https://media.moddb.com/images/mods/1/38/37662/image_9.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-in-game-crowbar"},
+    {"name": "Glock 1", "type": "In-game", "src": "https://media.moddb.com/images/mods/1/38/37662/208ADB1.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-in-game-glock-1"},
+    {"name": "Glock 2", "type": "In-game", "src": "https://media.moddb.com/images/mods/1/38/37662/20C19E1.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-in-game-glock-2"},
+    {"name": "Dynamic HEV hands", "type": "In-game", "src": "https://media.moddb.com/images/mods/1/38/37662/AKvxP0qmxJ.gif", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-dynamic-hev-hands"},
+    {"name": "Updated shotgun", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/image_11.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-updated-shotgun"},
+    {"name": "Shotgun", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/Shotgun_render_by_Ryder.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-shotgun"},
+    {"name": "Crossbow", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/BMC_crossbow_render.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-crossbow"},
+    {"name": ".357 revolver", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/Revolver_render_bmc.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-357-revolver"},
+    {"name": "Glock", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/BMC_glock_render.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-glock"},
+    {"name": "MP5", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/1777999978216NDeBnCLDYDUDYBzB.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-mp5"},
+    {"name": "MP5, untextured", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/mp5_notexture_render_Ryder.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-mp5-notexture-render"},
+    {"name": "MP5 statistic", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/Mp5_statistic.png", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-mp5-statistic"},
+    {"name": "Crowbar", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/BMC_Crowbar_render_by_Ryder.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-crowbar"},
+    {"name": "Grenade", "type": "Weapon", "src": "https://media.moddb.com/images/mods/1/38/37662/New_renade_by_Tear_render_by_Ryd.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-grenade"},
+    {"name": "New HEV hands", "type": "Model", "src": "https://media.moddb.com/images/mods/1/38/37662/BMC_new_hands_model_by_Ryder.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/black-mesa-classic-new-hev-hands"},
+    {"name": "Barney", "type": "Model", "src": "https://media.moddb.com/images/mods/1/38/37662/barney.png", "page": "https://www.moddb.com/mods/bm-classic/images/barney-model"},
+    {"name": "Vortigaunt", "type": "Model", "src": "https://media.moddb.com/images/mods/1/38/37662/vorhd.png", "page": "https://www.moddb.com/mods/bm-classic/images/vortigaunt-model"},
+    {"name": "HECU gibs", "type": "Model", "src": "https://media.moddb.com/images/mods/1/38/37662/Untitled.png", "page": "https://www.moddb.com/mods/bm-classic/images/hecu-gibs"},
+    {"name": "Scientist gibs", "type": "Model", "src": "https://media.moddb.com/images/mods/1/38/37662/Untitled2.png", "page": "https://www.moddb.com/mods/bm-classic/images/scientist-gibs"},
+    {"name": "uM1gP92", "type": "Other", "src": "https://media.moddb.com/images/mods/1/38/37662/uM1gP92.png", "page": "https://www.moddb.com/mods/bm-classic/images/um1gp92"},
+    {"name": "LambdaGeneration render", "type": "Render", "src": "https://media.moddb.com/images/mods/1/38/37662/Lambda_Generation_render_low_res.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/015"},
+    {"name": "Render 1", "type": "Render", "src": "https://media.moddb.com/images/mods/1/38/37662/01.jpg", "page": "https://www.moddb.com/mods/bm-classic/images/01"},
+    {"name": "Render 2", "type": "Render", "src": "https://media.moddb.com/images/mods/1/38/37662/02.png", "page": "https://www.moddb.com/mods/bm-classic/images/011"},
+    {"name": "Render 3", "type": "Render", "src": "https://media.moddb.com/images/mods/1/38/37662/03.png", "page": "https://www.moddb.com/mods/bm-classic/images/012"},
+    {"name": "Render 4", "type": "Render", "src": "https://media.moddb.com/images/mods/1/38/37662/04.png", "page": "https://www.moddb.com/mods/bm-classic/images/013"},
+    {"name": "Render 5", "type": "Render", "src": "https://media.moddb.com/images/mods/1/38/37662/05.png", "page": "https://www.moddb.com/mods/bm-classic/images/014"},
+  ],
+  videos: [
+    {"name": "Alien Grunt AI", "type": "AI", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-agrunt-ai-showcase"},
+    {"name": "Human Grunt AI", "type": "AI", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-hgrunt-ai-showcase"},
+    {"name": "Vortigaunt AI", "type": "AI", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-vortiguant-ai-showcase"},
+    {"name": "VFX", "type": "Effects", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-vfx-showcase"},
+    {"name": "Scientist gibs", "type": "Effects", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-scientist-gibs-showcase"},
+    {"name": "HGrunt gibs", "type": "Effects", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-hgrunt-gibs-showcase"},
+    {"name": "NPC gesture system", "type": "Animation", "url": "https://www.moddb.com/mods/bm-classic/videos/npc-gesture-system"},
+  ],
+  files: [
+    {"name": "Office Complex Demo", "type": "Demo", "date": "Jan 19, 2024", "size": "156.57mb", "url": "https://www.moddb.com/mods/bm-classic/downloads/black-mesa-classic-office-complex-demo", "info": "outdated; the full Office Complex chapter"},
+    {"name": "We've Got Hostiles Demo", "type": "Demo", "date": "Jul 8, 2022", "size": "173.45mb", "url": "https://www.moddb.com/mods/bm-classic/downloads/black-mesa-classic-weve-got-hostiles-demo", "info": "outdated; the We've Got Hostiles chapter"},
+    {"name": "Little models restoration", "type": "Addon", "date": "Jul 17, 2022", "size": "11.36mb", "url": "https://www.moddb.com/mods/bm-classic/addons/bmc-little-models-restoration", "info": "models missing from the first demo, by Neftall"},
+    {"name": "Demo extended maps (early)", "type": "Addon", "date": "Jul 17, 2022", "size": "3.35mb", "url": "https://www.moddb.com/mods/bm-classic/addons/bmc-demo-extended-maps-early", "info": "maps after the surface bombardment, by Neftall"},
+  ],
+  changelog: "<p><b>Since the Office Complex demo<\/b> (in development)<br>- own renderer with dynamic shadows<br>- new Human Grunt, Alien Grunt and Vortigaunt AI<br>- weapons, HEV hands and NPCs remade<br>- GameUI.dll protection removed, fixing many crashes<br>- both demo chapters reworked<\/p>\n<p><b>Office Complex Demo<\/b> &nbsp; Jan 19, 2024<br>- full Office Complex chapter<br>- moved from Trinity Render to SteamHL25<br>- Half-Life textures instead of Black Mesa ones<br>- Advanced Menu: shadows, stamina, weapon sway<br>- better AI and more NPC variants<\/p>\n<p><b>We've Got Hostiles Demo<\/b> &nbsp; Jul 4, 2022<br>- first public demo, one chapter<\/p>",
+  install: "<ol><li>Unpack the archive so the mod folder sits in your Half-Life folder, next to valve.<\/li><li>Start Half-Life and open Custom game.<\/li><li>Pick the mod and press Activate.<\/li><\/ol><p>Both demos are marked outdated on ModDB.<\/p>",
+  contacts: [
+    {"type": "Discord", "url": "https://discord.gg/bM8JZAW"},
+    {"type": "YouTube", "url": "https://www.youtube.com/channel/UCNTM5gzObfSTJ02uVIbJKzw"},
+    {"type": "Patreon", "url": "https://www.patreon.com/c/lambdateamgoldsrc"},
+    {"type": "LambdaGeneration", "url": "https://community.lambdageneration.com/user/lambdateam"},
+    {"type": "ModDB", "url": "https://www.moddb.com/mods/bm-classic"},
+  ],
+};
+/* =================================================================== */
+
+for(const p of CFG.blog){ const h=(window.BMC_BLOG||{})[p.url.split('/').pop()]; if(h){p.html=h;p.full=true} }
+for(const x of CFG.shots){ const f=x.src.split('/').pop(), l=(window.BMC_SHOTS||{})[f]; x.thumb=l||x.src.replace('/images/mods/','/cache/images/mods/').replace(/\/([^/]+)$/,'/thumb_300x150/$1'); if(l)x.src=l; }
+
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches, wait=ms=>new Promise(r=>setTimeout(r,ms));
+const U=()=>$("#stage").offsetWidth/(portrait()?330:640), portrait=()=>innerWidth<=innerHeight;
+
+/* ---------- звук ---------- */
+const AU={}; for(const k in CFG.sounds) if(CFG.sounds[k]){ AU[k]=new Audio(CFG.sounds[k]); AU[k].preload="auto"; }
+function snd(k){ const a=AU[k]; if(!a)return; try{ a.currentTime=0; const p=a.play(); p&&p.catch(()=>{}); }catch(e){} }
+
+/* ---------- кнопки ---------- */
+function btn(label,fn,o={}){
+  const k=o.key||0, b=el("button","b"), h=esc(label.slice(0,k))+"<u>"+esc(label[k])+"</u>"+esc(label.slice(k+1));
+  b.innerHTML=h+`<i aria-hidden="true">${h}</i>`; b.dataset.k=label[k].toLowerCase(); b.disabled=!!o.off;
+  b.onclick=async()=>{ if(busy)return; busy=true; snd(o.snd||"press"); b.classList.add("down"); await wait(70); b.classList.remove("down"); busy=false; fn(b); };
+  return b;
+}
+let busy=false, cur=null, from=null;
+
+/* ---------- главное меню ---------- */
+const MENU=[
+ ["About","What Black Mesa: Classic is.",0],["Blog","Read development news and updates.",1],["Screenshots","View pictures and videos.",2],
+ ["Download","Get the demos, read the changelog.",4],["Contacts","Find the team on Discord, YouTube and Patreon.",5]];
+const mbtn={};
+for(const [n,d,r] of MENU){ const row=el("div","row"); row.dataset.r=r; const b=btn(n,()=>go(n),{snd:"open"}); mbtn[n]=b; row.append(b,el("span","",d)); $("#main").append(row); }
+function place(){ const p=portrait(); document.querySelectorAll("#main .row").forEach((r,i)=>r.style.top=`calc(${p?165+i*60:177+r.dataset.r*32}*var(--u))`); }
+
+/* ---------- полёт заголовка: пункт <-> шапка ---------- */
+const T=$("#title"), HX=()=>portrait()?14:54, HY=()=>portrait()?70:60;
+const tf=(x,y,s)=>{const u=U();T.style.transform=`translate(${x*u}px,${y*u}px) scale(${s})`};
+function spot(b){ const r=b.getBoundingClientRect(),s=$("#stage").getBoundingClientRect(),u=U(); return [(r.left-s.left)/u,(r.top-s.top)/u,16/(portrait()?38:46)]; }
+async function fly(a,b,ms){ T.hidden=false; T.classList.add("fly"); if(!calm){const t0=performance.now();let k;
+  do{ k=Math.min(1,(performance.now()-t0)/ms); tf(...a.map((v,i)=>v+(b[i]-v)*k)); await new Promise(r=>requestAnimationFrame(r)); }while(k<1);} T.classList.remove("fly"); tf(...b); }
+
+async function go(n){ if(busy)return; busy=true; from=n; const b=mbtn[n]; b.classList.add("on"); logoOn=false; T.textContent=n;
+  await fly(spot(b),[HX(),HY(),1],230);
+  b.classList.remove("on"); $("#main").hidden=true; $("#win").hidden=true; $("#ver").hidden=true; cur=n; PAGES[n](); $("#page").hidden=false;
+  hash(n.toLowerCase()); busy=false; }
+async function back(){ if(busy||!cur)return; busy=true; snd("back"); $("#page").hidden=true; $("#main").hidden=false; $("#win").hidden=false; $("#ver").hidden=false; cur=null; hash("");
+  await fly([HX(),HY(),1],spot(mbtn[from]),200); T.hidden=true; logoOn=true; mbtn[from].focus({preventScroll:true}); busy=false; }
+function hash(h){ try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){} }
+
+/* ---------- разделы ---------- */
+const DONE=()=>btn("Done",back);
+function page(buttons,head,body){ const P=$("#page"); P.innerHTML=""; const s=el("div","side");
+  for(const b of buttons)s.append(b||el("div","gap")); const h=el("div","head",head), x=el("div","box"); x.tabIndex=0; x.append(body); P.append(s,h,x); const r=x.querySelector('.sel'); if(r&&r.offsetTop>x.clientHeight-40)x.scrollTop=r.offsetTop-x.clientHeight/2; }
+const cols=(w,a)=>`<div class="cols" style="padding-left:0;grid-template-columns:${w}">${a.map(x=>`<span>${x}</span>`).join("")}</div>`;
+const txt=h=>el("div","txt",h);
+function list(w,rows,i,pick){ const f=el("div"); rows.forEach((r,j)=>{ const b=el("button","rec"+(j===i?" sel":""),`<div class="cols" style="grid-template-columns:${w}">${r.c.map(x=>`<span>${esc(x)}</span>`).join("")}</div><small>Info:&nbsp; ${esc(r.info)}</small>`); b.onclick=()=>{snd("move");pick(j)}; f.append(b); }); return f; }
+const open_=u=>window.open(u,"_blank","noopener");
+
+const picker=(w,L,c,i,again,re)=>list(w,L.map(x=>({c:c.map(k=>x[k]),info:x.info})),i,j=>j===i?again():re(j));
+const PAGES={
+ About(){ page([DONE()],"Black Mesa: Classic",txt(CFG.about)); },
+
+ Blog(i=0,read=false){ const L=CFG.blog,p=L[i],w="3fr 1fr",rd=()=>PAGES.Blog(i,true),site=btn("On ModDB",()=>open_(p.url));
+   if(read) page([btn("List",()=>PAGES.Blog(i)),btn("Newer",()=>PAGES.Blog(i-1,true),{off:!i}),btn("Older",()=>PAGES.Blog(i+1,true),{off:i>=L.length-1}),btn(p.full?"On ModDB":"Full post",()=>open_(p.url),{key:p.full?3:0}),null,DONE()],
+     cols(w,[esc(p.name),esc(p.date)]),Object.assign(txt(p.html),{className:"txt"+(p.full?" post":"")}));
+   else page([btn("Read",rd),site,null,DONE()],cols(w,["Title","Date"]),picker(w,L,["name","date"],i,rd,j=>PAGES.Blog(j))); },
+
+ Screenshots(i=0,mode="list"){ const S=CFG.shots,n=S.length,V=CFG.videos,w="3fr 1fr";
+   if(mode==="video"){ const go_=()=>open_(V[i].url);
+     return page([btn("Watch",go_),btn("Pictures",()=>PAGES.Screenshots()),null,DONE()],cols(w,["Video","Type"]),picker(w,V.map(v=>({...v,info:"on ModDB"})),["name","type"],i,go_,j=>PAGES.Screenshots(j,"video"))); }
+   const s=S[i],view=()=>PAGES.Screenshots(i,"view");
+   if(mode==="list"){ const g=el("div","grid");
+     S.forEach((x,k)=>{ const t=el("button","tile"+(k===i?" sel":""),`<span></span><em>${esc(x.name)}</em>`), m=el("img"); m.alt=""; m.loading="lazy"; m.referrerPolicy="no-referrer";
+       m.onerror=()=>t.classList.add("miss"); m.src=x.thumb; t.firstChild.append(m); t.setAttribute("aria-label",x.name); t.onclick=()=>{snd("press");PAGES.Screenshots(k,"view")}; g.append(t); });
+     return page([btn("Videos",()=>PAGES.Screenshots(0,"video")),btn("On ModDB",()=>open_(CFG.contacts.find(c=>c.type==="ModDB").url+"/images")),null,DONE()],`Pictures: ${n}`,g); }
+   const img=el("img","shot"),wrap=el("div"); wrap.style.height="100%"; img.alt=s.name; img.referrerPolicy="no-referrer";
+   const full=btn("Full size",()=>{const F=$("#full");F.innerHTML="";F.append(img.cloneNode());F.hidden=false;F.focus();snd("up")});
+   img.onerror=()=>{ full.disabled=true; const x=el("div","none","<div><p>This picture is hosted on ModDB<br>and can't be shown in this preview.</p></div>"); const b=btn("Open on ModDB",()=>open_(s.page)); b.style.margin="0 auto"; x.firstChild.append(b); wrap.replaceChildren(x); };
+   img.src=s.src; img.onclick=()=>full.click(); wrap.append(img);
+   const step=d=>()=>PAGES.Screenshots((i+d+n)%n,"view");
+   page([btn("Next",step(1)),btn("Previous",step(-1)),full,btn("Gallery",()=>PAGES.Screenshots(i)),null,DONE()],`${esc(s.name)} &nbsp; ${i+1} / ${n}`,wrap); },
+
+ Download(i=0,view="files"){ const L=CFG.files,r=L[i],w="2.6fr .8fr 1.2fr 1fr",get=()=>open_(r.url);
+   const [head,body]=view==="files"?[cols(w,["Name","Type","Date","Size"]),picker(w,L,["name","type","date","size"],i,get,j=>PAGES.Download(j))]:view==="log"?["Changelog",txt(CFG.changelog)]:["Install",txt(CFG.install)];
+   page([btn("Download",get),btn("Files",()=>PAGES.Download(i)),btn("Changelog",()=>PAGES.Download(i,"log")),btn("Install",()=>PAGES.Download(i,"how")),null,btn("Done",back,{key:2})],head,body); },
+
+ Contacts(i=0){ const C=CFG.contacts,w="1.2fr 3fr",v=()=>open_(C[i].url);
+   page([btn("Visit",v),null,DONE()],cols(w,["Type","Address"]),picker(w,C.map(x=>({type:x.type,a:x.url.replace(/^(mailto:|https?:\/\/(www\.)?)/,""),info:"press Visit to open"})),["type","a"],i,v,j=>PAGES.Contacts(j))); },
+};
+
+/* ---------- окно: свернуть, выход ---------- */
+const ui=on=>{["#main","#win","#ver"].forEach(s=>$(s).hidden=!on);logoOn=on};
+$("#min").onclick=()=>{snd("press");ui(false);$("#task").hidden=false};
+{const t=btn("Black Mesa Classic",()=>{});$("#task").innerHTML=t.innerHTML;$("#task").onclick=()=>{snd("up");$("#task").hidden=true;ui(true)};}
+const ask=on=>{$("#dlg").hidden=!on;if(on)$("#dlg .b:last-child").focus();else $("#close").focus()};
+$("#close").onclick=()=>{snd("press");ask(true)};
+$("#dlg nav").append(btn("Ok",()=>{ask(false);$("#off").hidden=false;$("#off").focus()}),btn("Cancel",()=>ask(false)));
+$("#off").onclick=()=>{$("#off").hidden=true};
+$("#full").onclick=()=>{$("#full").hidden=true};
+$("#ver").textContent=CFG.version;
+
+/* ---------- клавиатура: стрелки, подчёркнутая буква, Esc ---------- */
+addEventListener("keydown",e=>{ if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==="Escape"){ if(!$("#full").hidden)$("#full").hidden=true; else if(!$("#off").hidden)$("#off").hidden=true; else if(!$("#dlg").hidden)ask(false); else if(cur)back(); return; }
+  if(!$("#off").hidden||!$("#full").hidden)return;
+  const root=!$("#dlg").hidden?$("#dlg"):cur?$("#page"):$("#main"); if(root.hidden)return;
+  const L=[...root.querySelectorAll(".b:not(:disabled)")], i=L.indexOf(document.activeElement);
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&!(document.activeElement.className==="box")){ e.preventDefault(); L[e.key==="ArrowDown"?(i+1)%L.length:(i<=0?L.length:i)-1].focus(); snd("move"); }
+  else if(e.key.length===1){ const b=L.find(b=>b.dataset.k===e.key.toLowerCase()); if(b){e.preventDefault();b.click();} } });
+
+/* ---------- логотип: чёткие буквы + размытые «призраки», ход в 3 раза шире ---------- */
+const cv=$("#logo"),cx=cv.getContext("2d"),NAME="BLACK MESA CLASSIC"; let logoOn=true,W,k,last=0;
+function size(){ place(); k=U()*Math.min(2,devicePixelRatio||1); cv.width=innerWidth*Math.min(2,devicePixelRatio||1); cv.height=100*k; W=cv.width/k;
+  if(cur)tf(HX(),HY(),1); draw(performance.now(),true); }
+function glyphs(cxm,pitch,font,y,sy,blur,col,fat){ cx.font=font; cx.textAlign="center"; cx.textBaseline="alphabetic";
+  // рисуем за экраном, на экран попадает только тень: размытие работает во всех браузерах
+  const off=blur?4000:0; cx.shadowColor=col; cx.shadowBlur=blur*k; cx.shadowOffsetX=off*k; cx.fillStyle=cx.strokeStyle=blur?"#fff":col;
+  for(let i=0;i<NAME.length;i++){ const x=cxm+(i-(NAME.length-1)/2)*pitch; if(NAME[i]===" "||x<-60||x>W+60)continue;
+    cx.save(); cx.translate(x-off,y); cx.scale(1,sy); cx.fillText(NAME[i],0,0); if(fat){cx.lineWidth=fat;cx.lineJoin="round";cx.strokeText(NAME[i],0,0)} cx.restore(); } cx.shadowColor="transparent"; }
+function draw(t,force){ if(!force&&t-last<66)return; last=t; cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); if(!logoOn)return; cx.scale(k,k);
+  const s=t/1000, p=calm?0:14*Math.sin(s*1.6)+5*Math.sin(s*4.1+1)+2*Math.sin(s*9.7), r=calm||force?1:Math.random(), pitch=Math.min(29,(W-50)/NAME.length), z=pitch/29;
+  const blob=r<.018, flash=r<.055, F='"Trebuchet MS","Fira Sans",sans-serif';
+  glyphs(W/2+p*3*z+10,pitch*1.8,`bold ${42*z}px ${F}`,76,1.4,flash?6:9,flash?"#fff":"rgba(215,215,215,.72)",flash?5:2);
+  glyphs(W/2+p*z,pitch,`bold ${27*z}px ${F}`,34,1,blob?4:0,"#fff",blob?7:0); }
+(function loop(t){ draw(t||0); requestAnimationFrame(loop); })();
+addEventListener("resize",size); size();
+{const h=location.hash.slice(1),m=MENU.find(x=>x[0].toLowerCase()===h); if(m)go(m[0]);}
+</script>
+</body>
+</html>
