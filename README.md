@@ -4,7 +4,11 @@
 
 - `index.html`: сайт; тексты, ссылки и звуки меняются в блоке `CFG`
 - `sounds/`: звуки меню
-- `img/`: фон и курсор
+- `img/`: фон и курсоры (`cursors/`)
 - `content/`: статьи и картинки с ModDB, создаёт `import.bat` (Windows)
 
 После `import.bat` закоммитьте папку `content`, и GitHub Pages обновит сайт сам.
+
+## Курсоры
+
+Курсоры Windows XP взяты из набора [Windows XP Cursor Set](http://www.rw-designer.com/cursor-set/windows-xp-1), автор набора [nibbler](http://www.rw-designer.com/user/55973). Большинство курсоров в наборе сделала Microsoft.

@@ -7,14 +7,16 @@
 <style>
 /* Вся геометрия в единицах экрана 640x480: 1 единица = var(--u) */
 :root{--u:min(calc(100vw/640),calc(100vh/480));--trebuc:"Trebuchet MS","Fira Sans",sans-serif;--arial:Arial,"Liberation Sans",Helvetica,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0;cursor:url("img/cursor.png") 0 0,default!important}
+*{box-sizing:border-box;margin:0;padding:0;cursor:url("img/cursors/arrow.png") 0 0,default}
+a[href],a[href] *,button:not(:disabled),button:not(:disabled) *,img.shot{cursor:url("img/cursors/hand.png") 5 1,pointer}
+.txt,.txt :not(a,a *,img,hr){cursor:url("img/cursors/text.png") 6 10,text}
 [hidden]{display:none!important}
 html,body{height:100%;background:#000;overflow:hidden;color:#7f7f7f}
 body{font:calc(11*var(--u))/1.35 var(--arial);user-select:none;-webkit-user-select:none}
 #bg{position:fixed;inset:0;background:#000 url("img/bg.webp") center/cover}
 #logo{position:fixed;left:0;top:calc(50% - 175*var(--u));width:100%;height:calc(100*var(--u));pointer-events:none}
 #stage{position:absolute;left:50%;top:50%;width:calc(640*var(--u));height:calc(480*var(--u));transform:translate(-50%,-50%)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:default;text-align:left}
+button{font:inherit;color:inherit;background:none;border:0;text-align:left}
 a{color:#f0b450}
 
 /* кнопка меню: янтарный текст, мгновенное жёлтое свечение, угасание 0.45 с */
