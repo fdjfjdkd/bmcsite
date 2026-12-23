@@ -6,13 +6,17 @@
 <title>Black Mesa Classic</title>
 <style>
 /* Вся геометрия в единицах экрана 640x480: 1 единица = var(--u) */
-:root{--d:1px;--u:min(calc(100vw/640),calc(100vh/480))}
+@font-face{font-family:"BMC Tahoma";src:url(fonts/tahoma.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"BMC Tahoma";src:url(fonts/tahomab.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:T11;src:url(fonts/t11.woff2);font-weight:400}
+@font-face{font-family:T11;src:url(fonts/t11b.woff2);font-weight:700}
+:root{--d:1px;--u:min(calc(100vw/640),calc(100vh/480));--tah:Tahoma,"BMC Tahoma",Verdana,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;cursor:url("img/cursors/arrow.png") 0 0,default}
 a[href],a[href] *,button:not(:disabled),button:not(:disabled) *,img.shot{cursor:url("img/cursors/hand.png") 5 1,pointer}
 .txt,.txt :not(a,a *,img,hr){cursor:url("img/cursors/text.png") 6 10,text}
 [hidden]{display:none!important}
 html,body{height:100%;background:#000;overflow:hidden;color:#7f7f7f}
-body{will-change:transform;-webkit-font-smoothing:none;font:var(--s11)/round(1.35em,var(--d)) var(--f11);user-select:none;-webkit-user-select:none}
+body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;font:calc(11*var(--u))/round(1.35em,var(--d)) var(--tah);user-select:none;-webkit-user-select:none}
 #bg{position:fixed;inset:0;background:#000 url("img/bg.webp") center/cover}
 #logo{position:fixed;left:0;top:calc(var(--o,0px) + round(calc(45*var(--u)),var(--d)));width:100%;height:round(calc(135*var(--u)),var(--d));pointer-events:none}
 #stage{position:absolute;left:0;right:0;bottom:0;top:var(--o,0px)}
@@ -24,7 +28,8 @@ a{color:#f0b450}
 .b u{text-decoration-thickness:max(1px,round(calc(1*var(--u)),var(--d)));text-underline-offset:round(calc(2*var(--u)),var(--d))}
 .b i{position:absolute;left:0;top:0;font-style:normal;color:#fff34a;opacity:0;transition:opacity .45s linear;pointer-events:none;
  text-shadow:0 0 round(calc(1*var(--u)),var(--d)) #ffe000,0 0 round(calc(2.5*var(--u)),var(--d)) #ffb400,0 0 round(calc(4*var(--u)),var(--d)) #d88a00}
-.b.on i,.b:hover i,.b:focus-visible i{opacity:1;transition:none}
+.b.on i,.b:focus-visible i{opacity:1;transition:none}
+@media (hover:hover){.b:hover i{opacity:1;transition:none}}
 .b.down{color:#1c0f00;text-shadow:0 0 round(calc(1.5*var(--u)),var(--d)) #ff9a1e,0 0 round(calc(1.5*var(--u)),var(--d)) #c86400}
 .b.down i{opacity:0!important}
 .b:disabled{color:#3b2a12}.b:disabled i{display:none}
@@ -32,7 +37,7 @@ a{color:#f0b450}
 #main .row{position:absolute;left:0;right:0;height:round(calc(32*var(--u)),var(--d))}
 #main .b{position:absolute;left:round(calc(75*var(--u)),var(--d))}
 #main .row span{position:absolute;left:round(calc(236*var(--u)),var(--d));line-height:round(calc(32*var(--u)),var(--d));white-space:nowrap}
-#ver{position:fixed;right:round(calc(20*var(--u)),var(--d));bottom:round(calc(7*var(--u)),var(--d));color:#6a5530;font-size:var(--s10);font-family:var(--f10)}
+#ver{position:fixed;right:round(calc(20*var(--u)),var(--d));bottom:round(calc(7*var(--u)),var(--d));color:#6a5530;font-size:calc(10*var(--u));font-family:var(--tah)}
 #win{position:fixed;right:round(calc(9*var(--u)),var(--d));top:round(calc(10*var(--u)),var(--d));display:flex;gap:round(calc(2*var(--u)),var(--d));padding:round(calc(2*var(--u)),var(--d));background:#5a5a5a}
 #win button{width:round(calc(16*var(--u)),var(--d));height:round(calc(15*var(--u)),var(--d));background:#000;position:relative}
 #win svg{position:absolute;inset:0;width:100%;height:100%}
@@ -70,28 +75,29 @@ a{color:#f0b450}
 /* статья */
 .read .box{top:round(calc(137*var(--u)),var(--d));bottom:round(calc(12*var(--u)),var(--d))}
 .read .head{display:none}
-.post{width:min(100%,round(calc(680*var(--u)),var(--d)));margin:0 auto;padding:round(calc(18*var(--u)),var(--d)) round(calc(16*var(--u)),var(--d)) round(calc(40*var(--u)),var(--d));font-size:var(--s11_5);font-family:var(--f11_5);line-height:round(1.65em,var(--d));color:#d6d6d6;user-select:text;-webkit-user-select:text}
+.post{width:min(100%,round(calc(680*var(--u)),var(--d)));margin:0 auto;padding:round(calc(18*var(--u)),var(--d)) round(calc(16*var(--u)),var(--d)) round(calc(40*var(--u)),var(--d));font-size:calc(11.5*var(--u));font-family:var(--tah);line-height:round(1.65em,var(--d));color:#d6d6d6;user-select:text;-webkit-user-select:text}
 .post,.post :not(a,a *,button,img,iframe){cursor:url("img/cursors/text.png") 6 10,text}
-.post h1{font:bold var(--s25)/round(1.15em,var(--d)) var(--f25);color:#ffc02e;text-wrap:balance}
+.post h1{font:bold calc(25*var(--u))/round(1.15em,var(--d)) var(--tah);color:#ffc02e;text-wrap:balance}
 .post time{display:block;margin-top:round(calc(3*var(--u)),var(--d));color:#8d8d8d}
 .post>:not(.pics){width:min(100%,round(calc(470*var(--u)),var(--d)));margin-inline:auto!important}
 .post p{margin:0 0 round(calc(10*var(--u)),var(--d));text-wrap:pretty}
-.post .lead{font-size:var(--s13);font-family:var(--f13);line-height:round(1.55em,var(--d));color:#f2f2f2}
-.post .note{color:#a0a0a0;font-size:var(--s10_5);font-family:var(--f10_5)}
+.post .lead{font-size:calc(13*var(--u));font-family:var(--tah);line-height:round(1.55em,var(--d));color:#f2f2f2}
+.post .note{color:#a0a0a0;font-size:calc(10.5*var(--u));font-family:var(--tah)}
 .post .end{color:#f2f2f2}
 .post b{color:#fff}
-.post h2{font:bold var(--s18)/round(1.2em,var(--d)) var(--f18);color:#ffc02e;margin:round(calc(34*var(--u)),var(--d)) 0 round(calc(10*var(--u)),var(--d));padding-top:round(calc(12*var(--u)),var(--d));border-top:round(calc(1*var(--u)),var(--d)) solid #4f3313;scroll-margin-top:round(calc(2*var(--u)),var(--d))}
-.post h3{font:bold var(--s14)/round(1.25em,var(--d)) var(--f14);color:#eeb352;margin:round(calc(24*var(--u)),var(--d)) 0 round(calc(6*var(--u)),var(--d))}
+.post h2{font:bold calc(18*var(--u))/round(1.2em,var(--d)) var(--tah);color:#ffc02e;margin:round(calc(34*var(--u)),var(--d)) 0 round(calc(10*var(--u)),var(--d));padding-top:round(calc(12*var(--u)),var(--d));border-top:round(calc(1*var(--u)),var(--d)) solid #4f3313;scroll-margin-top:round(calc(2*var(--u)),var(--d))}
+.post h3{font:bold calc(14*var(--u))/round(1.25em,var(--d)) var(--tah);color:#eeb352;margin:round(calc(24*var(--u)),var(--d)) 0 round(calc(6*var(--u)),var(--d))}
 .toc{display:flex;flex-wrap:wrap;gap:round(calc(2*var(--u)),var(--d)) round(calc(14*var(--u)),var(--d));margin:round(calc(12*var(--u)),var(--d)) 0 round(calc(16*var(--u)),var(--d));padding:round(calc(8*var(--u)),var(--d)) 0;border-block:round(calc(1*var(--u)),var(--d)) solid #3a3a3a}
-.toc button{font:bold var(--s11)/round(1.7em,var(--d)) var(--f11);color:#cf7f4c}.toc button:hover,.toc button:focus-visible{color:#fff34a;outline:0}
+.toc button{font:bold calc(11*var(--u))/round(1.7em,var(--d)) var(--tah);color:#cf7f4c}.toc button:hover,.toc button:focus-visible{color:#fff34a;outline:0}
 .post .links{display:flex;flex-wrap:wrap;gap:round(calc(6*var(--u)),var(--d))}
-.post .links a{padding:round(calc(3*var(--u)),var(--d)) round(calc(10*var(--u)),var(--d));border:round(calc(1*var(--u)),var(--d)) solid #4f3313;color:#f0b450;text-decoration:none;font:bold var(--s11_5)/round(1.6em,var(--d)) var(--f11_5)}
+.post .links a{padding:round(calc(3*var(--u)),var(--d)) round(calc(10*var(--u)),var(--d));border:round(calc(1*var(--u)),var(--d)) solid #4f3313;color:#f0b450;text-decoration:none;font:bold calc(11.5*var(--u))/round(1.6em,var(--d)) var(--tah)}
 .post .links a:hover,.post .links a:focus-visible{background:#4f3313;color:#ffc02e;outline:0}
 .post dt{color:#fff;font-weight:bold;margin-top:round(calc(9*var(--u)),var(--d))}.post dd{margin:0 0 round(calc(4*var(--u)),var(--d))}
 .feat{columns:2;column-gap:round(calc(18*var(--u)),var(--d));list-style:none;margin:0 0 round(calc(12*var(--u)),var(--d))}.feat li{break-inside:avoid;padding-left:round(calc(10*var(--u)),var(--d));text-indent:round(calc(-10*var(--u)),var(--d))}.feat li::before{content:"";display:inline-block;width:round(calc(4*var(--u)),var(--d));height:round(calc(4*var(--u)),var(--d));margin-right:round(calc(6*var(--u)),var(--d));background:#cf7f4c;vertical-align:middle}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:round(calc(6*var(--u)),var(--d));margin:round(calc(4*var(--u)),var(--d)) 0 round(calc(14*var(--u)),var(--d))}
 .pics.one{grid-template-columns:1fr;max-width:round(calc(560*var(--u)),var(--d));margin-inline:auto}.pics.first>:first-child{grid-column:1/-1}
-.pics video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player{display:block;width:100%;aspect-ratio:16/9;background:#000;outline:0}.box>div>.player{height:100%;aspect-ratio:auto}.pics .player{grid-column:1/-1}.pics iframe{grid-column:1/-1}.oops{grid-column:1/-1;padding:round(calc(20*var(--u)),var(--d));text-align:center;color:#a0a0a0}.oops .b{margin:0 auto}
+.tile.play span{position:relative}.tile.play span::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);border-left:round(calc(13*var(--u)),var(--d)) solid #ffc02e;border-block:round(calc(8*var(--u)),var(--d)) solid transparent;filter:drop-shadow(0 0 3px #000)}
 .pics .pic,.vid img,.pics iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0d0d0d;border:0}
 .pics.sq .pic{aspect-ratio:1}.pics.wide .pic{aspect-ratio:3}
 .pics .pic{cursor:url("img/cursors/hand.png") 5 1,pointer}.pics .pic:hover{outline:round(calc(1.5*var(--u)),var(--d)) solid #ffb400}
@@ -107,7 +113,7 @@ a{color:#f0b450}
 
 #dlg{position:fixed;inset:0}
 #dlg>div{position:absolute;left:50%;top:50%;width:round(calc(320*var(--u)),var(--d));height:round(calc(156*var(--u)),var(--d));transform:translate(-50%,-50%);background:#383838;border:1px solid #555}
-#dlg p{text-align:center;margin-top:round(calc(18*var(--u)),var(--d));font:bold var(--s13)/round(1.35em,var(--d)) var(--f13);color:#ffb52e}
+#dlg p{text-align:center;margin-top:round(calc(18*var(--u)),var(--d));font:bold calc(13*var(--u))/round(1.35em,var(--d)) var(--tah);color:#ffb52e}
 #dlg nav{position:absolute;bottom:round(calc(8*var(--u)),var(--d));left:0;right:0;display:flex;justify-content:center;gap:round(calc(60*var(--u)),var(--d))}
 /* рабочий стол: картинки 1 в 1, --p = целый масштаб пикселя */
 #desk{position:fixed;inset:0;background:#000;user-select:none;-webkit-user-select:none}
@@ -124,26 +130,43 @@ a{color:#f0b450}
 #start button{position:absolute;inset:calc(2*var(--p));padding-left:calc(42*var(--p));color:#000;font:bold calc(11*var(--p))/1 T11;outline:0}
 #start button:hover,#start button:focus-visible{background:#316ac5;color:#fff}
 #task{position:fixed;left:round(calc(9*var(--u)),var(--d));bottom:round(calc(9*var(--u)),var(--d));padding:0 round(calc(10*var(--u)),var(--d));background:#000;border:round(calc(2*var(--u)),var(--d)) solid #5a5a5a}
-#full{position:fixed;inset:0;width:100%;height:100%;background:#000}
+#full{position:fixed;inset:0;background:#000;touch-action:pan-y pinch-zoom;outline:0}
+#full .b{position:absolute}#full .x{right:0;top:0;padding:round(calc(4*var(--u)),var(--d)) round(calc(14*var(--u)),var(--d));font-size:calc(20*var(--u))}#full .p,#full .n{top:0;bottom:0;margin:auto 0;height:round(calc(70*var(--u)),var(--d));padding:0 round(calc(14*var(--u)),var(--d));font-size:calc(30*var(--u));text-shadow:0 0 6px #000,0 0 6px #000}#full .p{left:0}#full .n{right:0}
 
 /* кнопки окна и рабочий стол только для компьютера с мышью */
 @media not all and (hover:hover) and (pointer:fine){#win,#dlg,#desk,#task{display:none!important}}
 @media (max-width:700px){#win,#dlg,#desk,#task{display:none!important}}
-/* Windows размывает даже пиксельные буквы: фильтр оставляет пиксель целиком или убирает */
-#main .row span,#ver,.head,.rec,.tile em,.none p,#dlg p,#clock,#full small,.txt>p,.txt>ol,.post>p,.post>h1,.post>h2,.post>h3,.post>time,.post>dl,.post>ul,.toc,.vid em{filter:url(#px)}
-/* телефон */
-@media (max-aspect-ratio:1/1) and (pointer:coarse),(max-aspect-ratio:1/1) and (max-width:700px){
- :root{--u:calc(100vw/330)}
- #stage{top:0}#logo{top:round(calc(55*var(--u)),var(--d));height:round(calc(100*var(--u)),var(--d))}
- #main .row{height:round(calc(52*var(--u)),var(--d))}#main .b{left:round(calc(26*var(--u)),var(--d))}
- #main .row span{left:round(calc(26*var(--u)),var(--d));top:round(calc(24*var(--u)),var(--d));line-height:round(calc(18*var(--u)),var(--d))}
- #title{font-size:calc(38*var(--u))}
- .side{left:round(calc(16*var(--u)),var(--d));right:round(calc(16*var(--u)),var(--d));top:auto;bottom:round(calc(20*var(--u)),var(--d));display:flex;flex-wrap:wrap;column-gap:round(calc(22*var(--u)),var(--d))}.side .gap{display:none}
- .side .b{line-height:round(calc(40*var(--u)),var(--d))}
- .head{left:round(calc(12*var(--u)),var(--d));right:round(calc(12*var(--u)),var(--d))}
- .box{left:round(calc(8*var(--u)),var(--d));right:round(calc(8*var(--u)),var(--d));bottom:round(calc(112*var(--u)),var(--d))}
- .grid{grid-template-columns:repeat(2,1fr)}
- .read .box{top:round(calc(135*var(--u)),var(--d));bottom:round(calc(112*var(--u)),var(--d))}.post{padding-inline:round(calc(10*var(--u)),var(--d));font-size:var(--s13);font-family:var(--f13)}.post .lead{font-size:var(--s14_5);font-family:var(--f14_5)}.post .note,.toc button{font-size:var(--s12);font-family:var(--f12)}.feat{columns:1}
+/* часы и «пуск» остаются пиксельными, как в XP */
+#clock,#start button{filter:url(#px)}
+/* телефон: общее для обоих положений */
+@media (max-aspect-ratio:1/1) and (max-width:700px),(min-aspect-ratio:1/1) and (max-height:500px) and (pointer:coarse){
+ .box,.head{max-width:none}.rec{padding:round(calc(5*var(--u)),var(--d)) round(calc(4*var(--u)),var(--d));font-size:calc(13*var(--u))}.rec .cols,.rec small{line-height:round(calc(18*var(--u)),var(--d))}
+ .head{font-size:calc(13*var(--u))}.txt{font-size:calc(14*var(--u));padding:round(calc(12*var(--u)),var(--d))}.tile em{font-size:calc(12*var(--u));line-height:round(calc(20*var(--u)),var(--d))}
+ .post{padding:round(calc(16*var(--u)),var(--d)) round(calc(12*var(--u)),var(--d)) round(calc(32*var(--u)),var(--d));font-size:calc(14*var(--u));line-height:1.6}.post .lead{font-size:calc(15.5*var(--u))}.post .note{font-size:calc(12.5*var(--u))}
+ .post h1{font-size:calc(24*var(--u))}.post h2{font-size:calc(20*var(--u))}.post h3{font-size:calc(16.5*var(--u))}
+ .toc{gap:0 round(calc(16*var(--u)),var(--d))}.toc button{font-size:calc(13.5*var(--u));line-height:round(calc(34*var(--u)),var(--d))}.post .links a{font-size:calc(13.5*var(--u));padding:round(calc(7*var(--u)),var(--d)) round(calc(12*var(--u)),var(--d))}.feat{columns:1}
+ .pics:has(.vid){grid-template-columns:1fr}.vid:has(em){--cap:round(calc(24*var(--u)),var(--d))}.vid em{height:round(calc(24*var(--u)),var(--d));line-height:round(calc(24*var(--u)),var(--d))}
+ #full .x{font-size:calc(24*var(--u))}
+}
+/* телефон вертикально: кнопки раздела полосой внизу */
+@media (max-aspect-ratio:1/1) and (max-width:700px){
+ #logo{top:round(calc(48*var(--u)),var(--d));height:round(calc(100*var(--u)),var(--d))}#stage{top:0}
+ #main .row{height:round(calc(56*var(--u)),var(--d))}#main .b{left:round(calc(24*var(--u)),var(--d));font-size:calc(22*var(--u))}#main .row span{left:round(calc(24*var(--u)),var(--d));top:round(calc(31*var(--u)),var(--d));line-height:round(calc(18*var(--u)),var(--d));font-size:calc(12.5*var(--u))}
+ #title{font-size:calc(30*var(--u));line-height:round(calc(36*var(--u)),var(--d))}
+ .side{left:0;right:0;top:auto;bottom:0;height:round(calc(56*var(--u)),var(--d));padding:0 round(calc(14*var(--u)),var(--d));display:flex;gap:round(calc(18*var(--u)),var(--d));overflow-x:auto;scrollbar-width:none;border-top:round(calc(1*var(--u)),var(--d)) solid #3a3a3a;background:#000}.side::-webkit-scrollbar{display:none}.side .gap{display:none}
+ .side .b{flex:none;font-size:calc(17*var(--u));line-height:round(calc(54*var(--u)),var(--d))}.side .b:last-child{order:-1}
+ .head{left:round(calc(12*var(--u)),var(--d));right:round(calc(12*var(--u)),var(--d));top:round(calc(56*var(--u)),var(--d))}.head .cols>:nth-child(n+2){display:none}
+ .box{left:round(calc(8*var(--u)),var(--d));right:round(calc(8*var(--u)),var(--d));top:round(calc(78*var(--u)),var(--d));bottom:round(calc(64*var(--u)),var(--d))}.read .box{top:round(calc(56*var(--u)),var(--d));bottom:round(calc(64*var(--u)),var(--d))}
+ .rec .cols{display:flex;flex-wrap:wrap;column-gap:round(calc(14*var(--u)),var(--d))}.rec .cols>:first-child{flex:1 0 100%;font-weight:bold}
+ .grid{grid-template-columns:1fr 1fr}
+}
+/* телефон горизонтально: кнопки слева, окно на всю высоту */
+@media (min-aspect-ratio:1/1) and (max-height:500px) and (pointer:coarse){
+ #logo{top:0;height:round(calc(100*var(--u)),var(--d))}#stage{top:0}
+ #main .row{height:round(calc(37*var(--u)),var(--d))}#main .b{left:round(calc(40*var(--u)),var(--d));font-size:calc(19*var(--u));line-height:round(calc(37*var(--u)),var(--d))}#main .row span{left:round(calc(190*var(--u)),var(--d));line-height:round(calc(37*var(--u)),var(--d));font-size:calc(13*var(--u))}
+ #title{font-size:calc(20*var(--u));line-height:round(calc(26*var(--u)),var(--d))}
+ .side{left:round(calc(14*var(--u)),var(--d));top:round(calc(38*var(--u)),var(--d))}.side .gap{display:none}.side .b{line-height:round(calc(40*var(--u)),var(--d))}
+ .head{left:round(calc(150*var(--u)),var(--d));right:round(calc(8*var(--u)),var(--d));top:round(calc(8*var(--u)),var(--d))}.box{left:round(calc(146*var(--u)),var(--d));right:round(calc(8*var(--u)),var(--d));top:round(calc(30*var(--u)),var(--d));bottom:round(calc(8*var(--u)),var(--d))}.read .box{top:round(calc(8*var(--u)),var(--d));bottom:round(calc(8*var(--u)),var(--d))}
 }
 </style>
 </head>
@@ -171,7 +194,7 @@ a{color:#f0b450}
   <div id="start" hidden><button id="run2"><img src="img/desktop/bmc.png" alt="" draggable="false" style="--x:3;--y:2;--w:32;--h:32">Black Mesa Classic</button></div>
   <div id="bar"><button id="go" aria-label="Start" aria-expanded="false"><img src="img/desktop/start.png" alt="" draggable="false" style="--x:0;--y:0;--w:96;--h:30"></button><div id="tray"><img src="img/desktop/tray.png" alt="" draggable="false" style="--x:0;--y:0;--w:85;--h:30"><span id="clock"></span></div></div>
 </div>
-<button id="full" aria-label="Close picture" hidden></button>
+<div id="full" role="dialog" aria-modal="true" aria-label="Picture" tabindex="-1" hidden></div>
 
 <script>
 /* ================= НАСТРОЙКИ: меняйте только здесь ================= */
@@ -238,14 +261,21 @@ const CFG = {
     {"name": "Render 4", "type": "Render", "src": "https://media.moddb.com/images/mods/1/38/37662/04.png", "page": "https://www.moddb.com/mods/bm-classic/images/013"},
     {"name": "Render 5", "type": "Render", "src": "https://media.moddb.com/images/mods/1/38/37662/05.png", "page": "https://www.moddb.com/mods/bm-classic/images/014"},
   ],
+  // file: имя видео на ModDB без .mp4
   videos: [
-    {"name": "Alien Grunt AI", "type": "AI", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-agrunt-ai-showcase"},
-    {"name": "Human Grunt AI", "type": "AI", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-hgrunt-ai-showcase"},
-    {"name": "Vortigaunt AI", "type": "AI", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-vortiguant-ai-showcase"},
-    {"name": "VFX", "type": "Effects", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-vfx-showcase"},
-    {"name": "Scientist gibs", "type": "Effects", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-scientist-gibs-showcase"},
-    {"name": "HGrunt gibs", "type": "Effects", "url": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-hgrunt-gibs-showcase"},
-    {"name": "NPC gesture system", "type": "Animation", "url": "https://www.moddb.com/mods/bm-classic/videos/npc-gesture-system"},
+    {"name": "Alien Grunt AI", "file": "agrunt_showcase", "page": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-agrunt-ai-showcase"},
+    {"name": "Human Grunt AI", "file": "hgrunt_showcase", "page": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-hgrunt-ai-showcase"},
+    {"name": "Vortigaunt AI", "file": "islave_showcase", "page": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-vortiguant-ai-showcase"},
+    {"name": "VFX", "file": "vfx_showcase", "page": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-vfx-showcase"},
+    {"name": "Scientist gibs", "file": "scientist_gibs_showcase", "page": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-scientist-gibs-showcase"},
+    {"name": "HGrunt gibs", "file": "hgrunt_gibs_showcase", "page": "https://www.moddb.com/mods/bm-classic/videos/black-mesa-classic-hgrunt-gibs-showcase"},
+    {"name": "NPC gesture system", "file": "gesturing_showcase", "page": "https://www.moddb.com/mods/bm-classic/videos/npc-gesture-system"},
+    {"name": "Custom Decals", "file": "colored_shiny_decals", "page": "https://www.moddb.com/media/iframe/2827044"},
+    {"name": "3D Skybox", "file": "sky_3d.1", "page": "https://www.moddb.com/media/iframe/2827047"},
+    {"name": "Lightmaps 1X", "file": "lightmaps_1x", "page": "https://www.moddb.com/media/iframe/2827050"},
+    {"name": "Lightmaps 2X", "file": "lightmaps_2x", "page": "https://www.moddb.com/media/iframe/2827051"},
+    {"name": "Custom Render Modes", "file": "custom_render_modes", "page": "https://www.moddb.com/media/iframe/2827053"},
+    {"name": "Fog and PP Volumes", "file": "correct_exponential_fog_and_pp_volumes", "page": "https://www.moddb.com/media/iframe/2827054"},
   ],
   files: [
     {"name": "Office Complex Demo", "type": "Demo", "date": "Jan 19, 2024", "size": "156.57mb", "url": "https://www.moddb.com/mods/bm-classic/downloads/black-mesa-classic-office-complex-demo", "info": "outdated; the full Office Complex chapter"},
@@ -253,7 +283,7 @@ const CFG = {
     {"name": "Little models restoration", "type": "Addon", "date": "Jul 17, 2022", "size": "11.36mb", "url": "https://www.moddb.com/mods/bm-classic/addons/bmc-little-models-restoration", "info": "models missing from the first demo, by Neftall"},
     {"name": "Demo extended maps (early)", "type": "Addon", "date": "Jul 17, 2022", "size": "3.35mb", "url": "https://www.moddb.com/mods/bm-classic/addons/bmc-demo-extended-maps-early", "info": "maps after the surface bombardment, by Neftall"},
   ],
-  changelog: "<p><b>Since the Office Complex demo<\/b> (in development)<br>- own renderer with dynamic shadows<br>- new Human Grunt, Alien Grunt and Vortigaunt AI<br>- weapons, HEV hands and NPCs remade<br>- GameUI.dll protection removed, fixing many crashes<br>- both demo chapters reworked<\/p>\n<p><b>Office Complex Demo<\/b> &nbsp; Jan 19, 2024<br>- full Office Complex chapter<br>- moved from Trinity Render to SteamHL25<br>- Half-Life textures instead of Black Mesa ones<br>- Advanced Menu: shadows, stamina, weapon sway<br>- better AI and more NPC variants<\/p>\n<p><b>We've Got Hostiles Demo<\/b> &nbsp; Jul 4, 2022<br>- first public demo, one chapter<\/p>",
+  changelog: "<h1>Changelog<\/h1><time>Collected from the blog<\/time><h2>In development<\/h2><p class=\"note\">Changes since the Office Complex demo, 2025 and 2026.<\/p><h3>Rendering<\/h3><ul class=\"feat\"><li>Own client-side renderer, no engine modifications<\/li><li>1.5x to 2x faster on complex maps<\/li><li>Dynamic shadows<\/li><li>Dynamic lights<\/li><li>GPU skinning<\/li><li>Fog and underwater fog<\/li><li>3D sky<\/li><li>New water, plus a software water effect<\/li><li>Underwater pixelization<\/li><li>New decal, beam, particle, tracer and sprite systems<\/li><li>New sprite lighting<\/li><li>Custom render modes<\/li><li>Bicubic lightmap filtering<\/li><li>VFX reworked for the new renderer<\/li><\/ul><h3>Enemies and NPCs<\/h3><ul class=\"feat\"><li>Human Grunts shoot while moving, strafe and use new behavior patterns<\/li><li>Vortigaunts strafe<\/li><li>Alien Grunts ram, shoot while running, jump and strafe<\/li><li>Jumping is limited in small locations so Alien Grunts do not get stuck<\/li><li>Gestures during dialogues<\/li><li>New gibs for scientists and HECU<\/li><\/ul><h3>Maps<\/h3><ul class=\"feat\"><li>Next demo planned with up to six chapters, from Black Mesa Inbound to Blast Pit<\/li><li>Office Complex: bug fixes, longer levels, smoother transitions, new lighting<\/li><li>We've Got Hostiles reworked from the 2022 demo<\/li><li>Unforeseen Consequences: fog, dust, detailed snow, glowing consoles<\/li><li>Custom ambience for the chapters<\/li><\/ul><h3>Models and animation<\/h3><ul class=\"feat\"><li>Almost all weapons remade in one style between HD and LD<\/li><li>New HEV hands with an animated screen<\/li><li>NPC models reworked<\/li><li>New animations for Vortigaunts and Human Grunts<\/li><\/ul><h3>Sound<\/h3><ul class=\"feat\"><li>New voices by live actors<\/li><li>Soundtrack by Teggy<\/li><\/ul><h3>Menu and stability<\/h3><ul class=\"feat\"><li>Dynamic 3D backgrounds<\/li><li>Chapter selection as in Half-Life 2<\/li><li>Updated menu and more settings<\/li><li>GameUI.dll protection removed: it crashed the last demo for many players<\/li><li>New codebase, features that caused bugs removed<\/li><\/ul><h3>Planned<\/h3><ul class=\"feat\"><li>Light probes<\/li><li>Studio decals<\/li><li>Official and community addons<\/li><li>Tech demo with developer commentary<\/li><li>Multiplayer deathmatch, most likely<\/li><\/ul><h2>Office Complex Demo<\/h2><p class=\"note\">Jan 19, 2024<\/p><ul class=\"feat\"><li>The whole Office Complex chapter<\/li><li>Extra rooms, secrets and easter eggs<\/li><li>Moved from Trinity Render to SteamHL25 with SoloKiller code<\/li><li>Half-Life textures and custom ones instead of Black Mesa textures<\/li><li>Models are a mix of LD and HD<\/li><li>Improved AI for most NPCs in the demo<\/li><li>More NPC variations<\/li><li>Better visuals, from explosions to battery light<\/li><li>New stamina system<\/li><li>Weapon sway<\/li><li>Advanced Menu for shadows, stamina, sway and more<\/li><li>Updated menu look<\/li><li>Detailed textures removed<\/li><li>Xash3D might not be supported<\/li><\/ul><h2>We've Got Hostiles Demo<\/h2><p class=\"note\">Jul 4, 2022<\/p><ul class=\"feat\"><li>First public demo<\/li><li>The whole We've Got Hostiles chapter<\/li><li>Weapons and enemies made by the team<\/li><li>Improved lighting and effects with Trinity Render<\/li><\/ul><h2>Early development<\/h2><p class=\"note\">2021<\/p><ul class=\"feat\"><li>Sprinting and camera movement<\/li><li>First AI changes and glow<\/li><li>HD model pack next to the standard one<\/li><li>Guards with different faces<\/li><li>Zombies with a real headcrab model<\/li><li>New maps for Anomalous Materials, We've Got Hostiles and Blast Pit<\/li><\/ul>",
   install: "<ol><li>Unpack the archive so the mod folder sits in your Half-Life folder, next to valve.<\/li><li>Start Half-Life and open Custom game.<\/li><li>Pick the mod and press Activate.<\/li><\/ol><p>Both demos are marked outdated on ModDB.<\/p>",
   contacts: [
     {"type": "Discord", "url": "https://discord.gg/bM8JZAW"},
@@ -270,8 +300,10 @@ for(const x of CFG.shots) x.thumb=x.src.replace('/images/mods/','/cache/images/m
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches, wait=ms=>new Promise(r=>setTimeout(r,ms));
-const phone=matchMedia("(max-aspect-ratio:1/1) and (pointer:coarse),(max-aspect-ratio:1/1) and (max-width:700px)"), portrait=()=>phone.matches;
-const U=()=>portrait()?innerWidth/330:Math.min(innerWidth/640,innerHeight/480);
+/* раскладки: P = телефон вертикально, L = телефон горизонтально, D = всё остальное */
+const mqP=matchMedia("(max-aspect-ratio:1/1) and (max-width:700px)"), mqL=matchMedia("(min-aspect-ratio:1/1) and (max-height:500px) and (pointer:coarse)"), mode=()=>mqP.matches?"P":mqL.matches?"L":"D";
+const LAY={D:{b:16,t:46,x:54,y:60},P:{b:22,t:30,x:14,y:12},L:{b:19,t:20,x:14,y:6}}, lay=()=>LAY[mode()];
+const U=()=>({P:innerWidth/330,L:innerHeight/300,D:Math.min(innerWidth/640,innerHeight/480)})[mode()];
 
 /* ---------- звук ---------- */
 const AU={}; for(const k in CFG.sounds) if(CFG.sounds[k]){ AU[k]=new Audio(CFG.sounds[k]); AU[k].preload="auto"; }
@@ -292,12 +324,12 @@ const MENU=[
  ["Download","Get the demos, read the changelog.",4],["Contacts","Find the team on Discord, YouTube and Patreon.",5]];
 const mbtn={};
 for(const [n,d,r] of MENU){ const row=el("div","row"); row.dataset.r=r; const b=btn(n,()=>go(n),{snd:"open"}); mbtn[n]=b; row.append(b,el("span","",d)); $("#main").append(row); }
-function place(){ const p=portrait(); document.querySelectorAll("#main .row").forEach((r,i)=>r.style.top=`round(calc(${p?165+i*60:227+r.dataset.r*32}*var(--u)),var(--d))`); }
+function place(){ const m=mode(), step=Math.min(76,(innerHeight/U()-180)/5); document.querySelectorAll("#main .row").forEach((r,i)=>r.style.top=`round(calc(${m==="P"?150+i*step:m==="L"?104+i*38:227+r.dataset.r*32}*var(--u)),var(--d))`); }
 
 /* ---------- полёт заголовка: пункт <-> шапка ---------- */
-const T=$("#title"), HX=()=>portrait()?14:54, HY=()=>portrait()?70:60;
+const T=$("#title"), HX=()=>lay().x, HY=()=>lay().y;
 const tf=(x,y,s)=>{const u=U();T.style.transform=`translate(${x*u}px,${y*u}px) scale(${s})`};
-function spot(b){ const r=b.getBoundingClientRect(),s=$("#stage").getBoundingClientRect(),u=U(); return [(r.left-s.left)/u,(r.top-s.top)/u,16/(portrait()?38:46)]; }
+function spot(b){ const r=b.getBoundingClientRect(),s=$("#stage").getBoundingClientRect(),u=U(); return [(r.left-s.left)/u,(r.top-s.top)/u,lay().b/lay().t]; }
 async function fly(a,b,ms){ T.hidden=false; T.classList.add("fly"); if(!calm){const t0=performance.now();let k;
   do{ k=Math.min(1,(performance.now()-t0)/ms); tf(...a.map((v,i)=>v+(b[i]-v)*k)); await new Promise(r=>requestAnimationFrame(r)); }while(k<1);} T.classList.remove("fly"); tf(...b); }
 
@@ -318,6 +350,22 @@ const txt=h=>el("div","txt",h);
 function list(w,rows,i,pick){ const f=el("div"); rows.forEach((r,j)=>{ const b=el("button","rec"+(j===i?" sel":""),`<div class="cols" style="grid-template-columns:${w}">${r.c.map(x=>`<span>${esc(x)}</span>`).join("")}</div><small>Info:&nbsp; ${esc(r.info)}</small>`); b.onclick=()=>{snd("move");pick(j)}; f.append(b); }); return f; }
 const open_=u=>window.open(u,"_blank","noopener");
 
+/* видео с ModDB: 720p, потом 480p, потом исходник; если ничего не вышло, сообщение на месте */
+const CDN="https://cdn.dbolical.com/", VD="videos/mods/1/38/37662/";
+function player(file,link){ const v=el("video","player"), src=["cache/"+VD+"encode720p_mp4/","cache/"+VD+"encode_mp4/",VD].map(p=>CDN+p+file+".mp4"); let i=0;
+  v.controls=v.autoplay=v.playsInline=true; v.poster=poster(file);
+  v.onerror=()=>{ if(++i<src.length){v.src=src[i];return} const x=el("div","oops","<p>This video could not be loaded.</p>"); x.append(btn("Open on ModDB",()=>open_(link))); v.replaceWith(x); };
+  v.src=src[0]; return v; }
+const poster=f=>`https://media.moddb.com/cache/images/mods/1/38/37662/thumb_620x2000/${f}.mp4.jpg`;
+/* картинка на весь экран: стрелки, свайп, крестик */
+let shown=[],at=0,seen=null;
+function viewer(list,k){ shown=list; seen=document.activeElement; $("#full").hidden=false; showPic(k); $("#full").focus({preventScroll:true}); snd("up"); }
+function showPic(k){ at=(k+shown.length)%shown.length; const F=$("#full"),i=el("img","shot"); i.referrerPolicy="no-referrer"; i.alt=""; i.src=shown[at]; F.replaceChildren(i);
+  const b=(c,t,l,f)=>{const x=el("button","b "+c,t); x.setAttribute("aria-label",l); x.onclick=e=>{e.stopPropagation();f()}; F.append(x)};
+  if(shown.length>1){ b("p","&lsaquo;","Previous",()=>flip(-1)); b("n","&rsaquo;","Next",()=>flip(1)); F.append(el("small","",`${at+1} / ${shown.length}`)); } b("x","&times;","Close",closePic); }
+const flip=d=>{showPic(at+d);snd("move");$("#full").focus({preventScroll:true})};
+const closePic=()=>{ $("#full").hidden=true; $("#full").replaceChildren(); (cur&&$("#page .box")||seen)?.focus({preventScroll:true}); };
+
 const picker=(w,L,c,i,again,re)=>list(w,L.map(x=>({c:c.map(k=>x[k]),info:x.info})),i,j=>j===i?again():re(j));
 const PAGES={
  About(){ page([DONE()],"Black Mesa: Classic",txt(CFG.about)); },
@@ -328,23 +376,22 @@ const PAGES={
      page([btn("List",()=>PAGES.Blog(i)),btn("Top",()=>{$("#page .box").scrollTo({top:0,behavior:calm?"auto":"smooth"})}),btn("Newer",()=>PAGES.Blog(i-1,true),{off:!i}),btn("Older",()=>PAGES.Blog(i+1,true),{off:i>=L.length-1}),btn("On ModDB",()=>open_(p.url),{key:3}),null,DONE()],"",x); $("#page").classList.add("read"); $("#page .box").focus({preventScroll:true}); }
    else page([btn("Read",rd),site,null,DONE()],cols(w,["Title","Date"]),picker(w,L,["name","date"],i,rd,j=>PAGES.Blog(j))); },
 
- Screenshots(i=0,mode="list"){ const S=CFG.shots,n=S.length,V=CFG.videos,w="3fr 1fr";
-   if(mode==="video"){ const go_=()=>open_(V[i].url);
-     return page([btn("Watch",go_),btn("Pictures",()=>PAGES.Screenshots()),null,DONE()],cols(w,["Video","Type"]),picker(w,V.map(v=>({...v,info:"on ModDB"})),["name","type"],i,go_,j=>PAGES.Screenshots(j,"video"))); }
-   const s=S[i],view=()=>PAGES.Screenshots(i,"view");
-   if(mode==="list"){ const g=el("div","grid");
-     S.forEach((x,k)=>{ const t=el("button","tile"+(k===i?" sel":""),`<span></span><em>${esc(x.name)}</em>`), m=el("img"); m.alt=""; m.loading="lazy"; m.referrerPolicy="no-referrer";
-       m.onerror=()=>t.classList.add("miss"); m.src=x.thumb; t.firstChild.append(m); t.setAttribute("aria-label",x.name); t.onclick=()=>{snd("press");PAGES.Screenshots(k,"view")}; g.append(t); });
-     return page([btn("Videos",()=>PAGES.Screenshots(0,"video")),btn("On ModDB",()=>open_(CFG.contacts.find(c=>c.type==="ModDB").url+"/images")),null,DONE()],`Pictures: ${n}`,g); }
-   const img=el("img","shot"),wrap=el("div"); wrap.style.height="100%"; img.alt=s.name; img.referrerPolicy="no-referrer";
-   const full=btn("Full size",()=>{const F=$("#full");F.innerHTML="";F.append(img.cloneNode());F.hidden=false;F.focus();snd("up")});
-   img.onerror=()=>{ full.disabled=true; const x=el("div","none","<div><p>This picture is hosted on ModDB<br>and can't be shown in this preview.</p></div>"); const b=btn("Open on ModDB",()=>open_(s.page)); b.style.margin="0 auto"; x.firstChild.append(b); wrap.replaceChildren(x); };
-   img.src=s.src; img.onclick=()=>full.click(); wrap.append(img);
-   const step=d=>()=>PAGES.Screenshots((i+d+n)%n,"view");
-   page([btn("Next",step(1)),btn("Previous",step(-1)),full,btn("Gallery",()=>PAGES.Screenshots(i)),null,DONE()],`${esc(s.name)} &nbsp; ${i+1} / ${n}`,wrap); },
+ Screenshots(i=0,mode="list"){ const S=CFG.shots,V=CFG.videos;
+   const tiles=(L,thumb,open,cls)=>{ const g=el("div","grid"); L.forEach((x,k)=>{ const t=el("button","tile"+cls+(k===i?" sel":""),`<span></span><em>${esc(x.name)}</em>`), m=el("img"); m.alt=""; m.loading="lazy"; m.referrerPolicy="no-referrer";
+       m.onerror=()=>t.classList.add("miss"); m.src=thumb(x); t.firstChild.append(m); t.setAttribute("aria-label",x.name); t.onclick=()=>{snd("press");open(k)}; g.append(t); }); return g; };
+   const step=(L,m,d)=>()=>PAGES.Screenshots((i+d+L.length)%L.length,m), pics=()=>PAGES.Screenshots(), vids=()=>PAGES.Screenshots(0,"video");
+   if(mode==="video") return page([btn("Pictures",pics),null,DONE()],`Videos: ${V.length}`,tiles(V,v=>poster(v.file),k=>PAGES.Screenshots(k,"play")," play"));
+   if(mode==="play"){ const w=el("div"); w.style.height="100%"; w.append(player(V[i].file,V[i].page));
+     return page([btn("Next",step(V,"play",1)),btn("Previous",step(V,"play",-1)),btn("Videos",()=>PAGES.Screenshots(i,"video")),null,DONE()],`${esc(V[i].name)} &nbsp; ${i+1} / ${V.length}`,w); }
+   if(mode==="list") return page([btn("Videos",vids),btn("On ModDB",()=>open_(CFG.contacts.find(c=>c.type==="ModDB").url+"/images")),null,DONE()],`Pictures: ${S.length}`,tiles(S,x=>x.thumb,k=>PAGES.Screenshots(k,"view"),""));
+   const s=S[i],img=el("img","shot"),wrap=el("div"),big=()=>viewer(S.map(x=>x.src),i); wrap.style.height="100%"; img.alt=s.name; img.referrerPolicy="no-referrer";
+   const full=btn("Full size",big);
+   img.onerror=()=>{ full.disabled=true; const x=el("div","none","<div><p>This picture could not be loaded.</p></div>"), b=btn("Open on ModDB",()=>open_(s.page)); b.style.margin="0 auto"; x.firstChild.append(b); wrap.replaceChildren(x); };
+   img.src=s.src; img.onclick=big; wrap.append(img);
+   page([btn("Next",step(S,"view",1)),btn("Previous",step(S,"view",-1)),full,btn("Gallery",()=>PAGES.Screenshots(i)),null,DONE()],`${esc(s.name)} &nbsp; ${i+1} / ${S.length}`,wrap); },
 
  Download(i=0,view="files"){ const L=CFG.files,r=L[i],w="2.6fr .8fr 1.2fr 1fr",get=()=>open_(r.url);
-   const [head,body]=view==="files"?[cols(w,["Name","Type","Date","Size"]),picker(w,L,["name","type","date","size"],i,get,j=>PAGES.Download(j))]:view==="log"?["Changelog",txt(CFG.changelog)]:["Install",txt(CFG.install)];
+   const [head,body]=view==="files"?[cols(w,["Name","Type","Date","Size"]),picker(w,L,["name","type","date","size"],i,get,j=>PAGES.Download(j))]:view==="log"?["Changelog",Object.assign(txt(CFG.changelog),{className:"post"})]:["Install",txt(CFG.install)];
    page([btn("Download",get),btn("Files",()=>PAGES.Download(i)),btn("Changelog",()=>PAGES.Download(i,"log")),btn("Install",()=>PAGES.Download(i,"how")),null,btn("Done",back,{key:2})],head,body); },
 
  Contacts(i=0){ const C=CFG.contacts,w="1.2fr 3fr",v=()=>open_(C[i].url);
@@ -370,13 +417,25 @@ $("#run").ondblclick=launch; $("#run").onkeydown=e=>{if(e.key==="Enter"){e.preve
 document.querySelectorAll(".ico").forEach(b=>b.onfocus=()=>pick(b));
 $("#desk").onpointerdown=e=>{ pick(e.target.closest(".ico")); if(e.target.closest("#go"))return; if(!e.target.closest("#start"))menu(false); };
 $("#go").onclick=()=>menu($("#start").hidden);
-$("#full").onclick=()=>{$("#full").hidden=true;$("#page .box")?.focus({preventScroll:true})};
+/* статья: видео играет на месте, картинки открываются поверх сайта */
+$("#page").addEventListener("click",e=>{ const v=e.target.closest(".vid[data-src]"), m=e.target.closest("img.pic");
+  if(m) return viewer([...document.querySelectorAll("#page img.pic:not(.miss)")].map(x=>x.dataset.full||x.src),[...document.querySelectorAll("#page img.pic:not(.miss)")].indexOf(m));
+  if(!v||e.ctrlKey||/claude/.test(location.hostname)) return;
+  const f=v.dataset.src.match(/([^/]+)\.mp4$/);
+  if(!f&&location.protocol!=="https:") return;
+  e.preventDefault(); if(f){ v.replaceWith(player(f[1],v.href)); return; }
+  const y=el("iframe"); y.src=v.dataset.src; y.allow="autoplay; fullscreen; encrypted-media"; y.allowFullscreen=true; y.referrerPolicy="strict-origin-when-cross-origin"; y.title="Video"; v.replaceWith(y); });
+$("#page").addEventListener("error",e=>{ if(e.target.matches("img.pic"))e.target.classList.add("miss"); },true);
+{ let x0=null,moved=false; const F=$("#full"); F.onclick=()=>{ if(moved){moved=false;return} closePic(); };
+  F.addEventListener("touchstart",e=>{moved=false;x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  F.addEventListener("touchend",e=>{ if(x0===null)return; const d=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(d)>45&&shown.length>1&&(!window.visualViewport||visualViewport.scale<1.05)){ moved=true; flip(d<0?1:-1); setTimeout(()=>moved=false,400); } }); }
 $("#ver").textContent=CFG.version;
 
 /* ---------- клавиатура: стрелки, подчёркнутая буква, Esc ---------- */
 addEventListener("keydown",e=>{ if(e.ctrlKey||e.altKey||e.metaKey)return;
-  if(e.key==="Escape"){ if(!$("#full").hidden)$("#full").hidden=true; else if(!$("#desk").hidden){if($("#start").hidden)launch();else menu(false)} else if(!$("#dlg").hidden)ask(false); else if(cur)back(); return; }
-  if(!$("#desk").hidden||!$("#full").hidden)return;
+  if(e.key==="Escape"){ if(!$("#full").hidden)closePic(); else if(!$("#desk").hidden){if($("#start").hidden)launch();else menu(false)} else if(!$("#dlg").hidden)ask(false); else if(cur)back(); return; }
+  if(!$("#full").hidden){ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d&&shown.length>1){e.preventDefault();flip(d)} return; }
+  if(!$("#desk").hidden)return;
   const root=!$("#dlg").hidden?$("#dlg"):cur?$("#page"):$("#main"); if(root.hidden)return;
   const L=[...root.querySelectorAll(".b:not(:disabled)")], i=L.indexOf(document.activeElement);
   if((e.key==="ArrowDown"||e.key==="ArrowUp")&&!(document.activeElement.className==="box")){ e.preventDefault(); L[e.key==="ArrowDown"?(i+1)%L.length:(i<=0?L.length:i)-1].focus(); snd("move"); }
@@ -384,13 +443,8 @@ addEventListener("keydown",e=>{ if(e.ctrlKey||e.altKey||e.metaKey)return;
 
 /* ---------- логотип: чёткие буквы + размытые «призраки», ход в 3 раза шире ---------- */
 const cv=$("#logo"),cx=cv.getContext("2d"),NAME="BLACK MESA CLASSIC"; let logoOn=true,W,k,last=0;
-/* Tahoma без сглаживания: у каждого размера свой пиксельный шрифт из папки fonts */
-const SZ=[10,11,12,13,14,15,16,17,18,19,20,22,24,26,28,30,32,36,40,44,48], USED=[10,10.5,11,11.5,12,13,14,14.5,18,25];
-document.head.append(el("style","",SZ.map(s=>["","b"].map(b=>`@font-face{font-family:T${s};src:url(fonts/t${s}${b}.woff2);font-weight:${b?700:400};font-display:block}`).join("")).join("")));
-function fit(px){ const d=devicePixelRatio||1, want=px*d, k=Math.max(1,Math.round(d),Math.ceil(want/50)), s=SZ.reduce((a,b)=>Math.abs(b-want/k)<Math.abs(a-want/k)?b:a); return {s,k,css:s*k/d}; }
-function fonts(){ const R=document.documentElement.style,u=U(),d=devicePixelRatio||1; for(const n of USED){ const f=fit(n*u),k=String(n).replace(".","_"); R.setProperty("--s"+k,f.css+"px"); R.setProperty("--f"+k,`T${f.s},Tahoma,sans-serif`); }
-  R.setProperty("--d",1/d+"px"); R.setProperty("--p",Math.max(1,Math.round(innerHeight/768*d))/d+"px"); }
-function size(){ place(); fonts(); { const u=U(),d=devicePixelRatio||1; document.documentElement.style.setProperty("--o",portrait()?"0px":Math.round(Math.max(0,Math.min((innerHeight/u-480)/2,70))*u*d)/d+"px"); } k=U()*Math.min(2,devicePixelRatio||1); cv.width=innerWidth*Math.min(2,devicePixelRatio||1); cv.height=(portrait()?100:135)*k; W=cv.width/k;
+function units(){ const R=document.documentElement.style,d=devicePixelRatio||1; R.setProperty("--u",U()+"px"); R.setProperty("--d",1/d+"px"); R.setProperty("--p",Math.max(1,Math.round(innerHeight/768*d))/d+"px"); }
+function size(){ units(); place(); { const u=U(),d=devicePixelRatio||1; document.documentElement.style.setProperty("--o",mode()!=="D"?"0px":Math.round(Math.max(0,Math.min((innerHeight/u-480)/2,70))*u*d)/d+"px"); } k=U()*Math.min(2,devicePixelRatio||1); cv.width=innerWidth*Math.min(2,devicePixelRatio||1); cv.height=(mode()==="D"?135:100)*k; W=cv.width/k;
   if(cur)tf(HX(),HY(),1); draw(performance.now(),true); }
 function glyphs(cxm,pitch,font,y,sy,blur,col,fat){ cx.font=font; cx.textAlign="center"; cx.textBaseline="alphabetic";
   // рисуем за экраном, на экран попадает только тень: размытие работает во всех браузерах
@@ -398,7 +452,7 @@ function glyphs(cxm,pitch,font,y,sy,blur,col,fat){ cx.font=font; cx.textAlign="c
   for(let i=0;i<NAME.length;i++){ const x=cxm+(i-(NAME.length-1)/2)*pitch; if(NAME[i]===" "||x<-60||x>W+60)continue;
     cx.save(); cx.translate(x-off,y); cx.scale(1,sy); cx.fillText(NAME[i],0,0); if(fat){cx.lineWidth=fat;cx.lineJoin="round";cx.strokeText(NAME[i],0,0)} cx.restore(); } cx.shadowColor="transparent"; }
 function draw(t,force){ if(!force&&t-last<66)return; last=t; cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); if(!logoOn)return; cx.scale(k,k);
-  const s=t/1000, p=calm?0:14*Math.sin(s*1.6)+5*Math.sin(s*4.1+1)+2*Math.sin(s*9.7), r=calm||force?1:Math.random(), P=portrait(), pitch=P?Math.min(29,(W-50)/NAME.length):Math.min(46,(W-150)/(NAME.length-1)), z=pitch/29;
+  const s=t/1000, p=calm?0:14*Math.sin(s*1.6)+5*Math.sin(s*4.1+1)+2*Math.sin(s*9.7), r=calm||force?1:Math.random(), P=mode()!=="D", pitch=P?Math.min(33,(W-50)/NAME.length):Math.min(46,(W-150)/(NAME.length-1)), z=pitch/29;
   const blob=r<.018, flash=r<.055, F='"Trebuchet MS","Fira Sans",sans-serif';
   glyphs(W/2+p*3*z+10,pitch*1.8,`bold ${42*z}px ${F}`,P?76:48+42*z,1.4,flash?6:9,flash?"#fff":"rgba(215,215,215,.72)",flash?5:2);
   glyphs(W/2+p*z,pitch,`bold ${27*z}px ${F}`,P?34:48,1,blob?4:0,"#fff",blob?7:0); }
