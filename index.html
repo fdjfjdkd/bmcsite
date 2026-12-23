@@ -127,6 +127,8 @@ a{color:#f0b450}
 /* кнопки окна и рабочий стол только для компьютера с мышью */
 @media not all and (hover:hover) and (pointer:fine){#win,#dlg,#desk,#task{display:none!important}}
 @media (max-width:700px){#win,#dlg,#desk,#task{display:none!important}}
+/* Windows размывает даже пиксельные буквы: фильтр оставляет пиксель целиком или убирает */
+#main .row span,#ver,.head,.rec,.tile em,.none p,#dlg p,#clock,#full small,.txt>p,.txt>ol,.post>p,.post>h1,.post>h2,.post>h3,.post>time,.post>dl,.post>ul,.toc,.vid em{filter:url(#px)}
 /* телефон */
 @media (max-aspect-ratio:1/1){
  :root{--u:calc(100vw/330)}
@@ -144,6 +146,7 @@ a{color:#f0b450}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="px" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1"/></feComponentTransfer></filter></svg>
 <div id="bg"></div>
 <canvas id="logo" aria-hidden="true"></canvas>
 <main id="stage">
