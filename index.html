@@ -73,7 +73,10 @@ a{color:#f0b450}
 .tile.miss img{display:none}
 
 /* статья */
-.read .box{top:round(calc(137*var(--u)),var(--d));bottom:round(calc(12*var(--u)),var(--d))}
+/* статья: окно почти на всю высоту, заголовок раздела сдвинут к кнопкам */
+.read .box{top:calc(round(calc(12*var(--u)),var(--d)) - var(--o,0px));bottom:round(calc(12*var(--u)),var(--d))}
+#title{transition:translate .2s}
+@media not all and (max-height:500px) and (pointer:coarse){body:has(.read) #title{translate:calc(-34*var(--u)) 0}}
 .read .head{display:none}
 .post{width:min(100%,round(calc(680*var(--u)),var(--d)));margin:0 auto;padding:round(calc(18*var(--u)),var(--d)) round(calc(16*var(--u)),var(--d)) round(calc(40*var(--u)),var(--d));font-size:calc(11.5*var(--u));font-family:var(--tah);line-height:round(1.65em,var(--d));color:#d6d6d6;user-select:text;-webkit-user-select:text}
 .post,.post :not(a,a *,button,img,iframe){cursor:url("img/cursors/text.png") 6 10,text}
@@ -152,7 +155,7 @@ a{color:#f0b450}
 @media (max-aspect-ratio:1/1) and (max-width:700px){
  #logo{top:round(calc(48*var(--u)),var(--d));height:round(calc(100*var(--u)),var(--d))}#stage{top:0}
  #main .row{height:round(calc(56*var(--u)),var(--d))}#main .b{left:round(calc(24*var(--u)),var(--d));font-size:calc(22*var(--u))}#main .row span{left:round(calc(24*var(--u)),var(--d));top:round(calc(31*var(--u)),var(--d));line-height:round(calc(18*var(--u)),var(--d));font-size:calc(12.5*var(--u))}
- #title{font-size:calc(30*var(--u));line-height:round(calc(36*var(--u)),var(--d))}
+ body:has(.read) #title{translate:none}#title{font-size:calc(30*var(--u));line-height:round(calc(36*var(--u)),var(--d))}
  .side{left:0;right:0;top:auto;bottom:0;height:round(calc(56*var(--u)),var(--d));padding:0 round(calc(14*var(--u)),var(--d));display:flex;gap:round(calc(18*var(--u)),var(--d));overflow-x:auto;scrollbar-width:none;border-top:round(calc(1*var(--u)),var(--d)) solid #3a3a3a;background:#000}.side::-webkit-scrollbar{display:none}.side .gap{display:none}
  .side .b{flex:none;font-size:calc(17*var(--u));line-height:round(calc(54*var(--u)),var(--d))}.side .b:last-child{order:-1}
  .head{left:round(calc(12*var(--u)),var(--d));right:round(calc(12*var(--u)),var(--d));top:round(calc(56*var(--u)),var(--d))}.head .cols>:nth-child(n+2){display:none}
