@@ -119,19 +119,52 @@ a{color:#f0b450}
 #dlg p{text-align:center;margin-top:round(calc(18*var(--u)),var(--d));font:bold calc(13*var(--u))/round(1.35em,var(--d)) var(--tah);color:#ffb52e}
 #dlg nav{position:absolute;bottom:round(calc(8*var(--u)),var(--d));left:0;right:0;display:flex;justify-content:center;gap:round(calc(60*var(--u)),var(--d))}
 /* рабочий стол: картинки 1 в 1, --p = целый масштаб пикселя */
-#desk{position:fixed;inset:0;background:#000;user-select:none;-webkit-user-select:none}
-#desk img{position:absolute;image-rendering:pixelated;pointer-events:none;width:calc(var(--w)*var(--p));height:calc(var(--h)*var(--p));left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p))}
+#desk{position:fixed;inset:0;overflow:hidden;background:#0a86e8 url("img/desktop/wall.webp") 0 0/100% 100%;user-select:none;-webkit-user-select:none}
+#desk :is(.ico,#go,#tray,#start) img{position:absolute;image-rendering:pixelated;pointer-events:none;width:calc(var(--w)*var(--p));height:calc(var(--h)*var(--p));left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p))}
 #desk,#desk *,#desk button:not(:disabled),#desk button:not(:disabled) *{cursor:url("img/cursors/arrow.png") 0 0,default}
 #desk.wait,#desk.wait *{cursor:url("img/cursors/wait.png") 0 0,progress!important}
 .ico{position:absolute;left:calc(var(--l)*var(--p));width:calc(76*var(--p));height:calc(66*var(--p));outline:0}
 .ico .on,.ico.sel .off{visibility:hidden}.ico.sel .on{visibility:visible}
 #bar{position:absolute;left:0;right:0;bottom:0;height:calc(30*var(--p));background:url("img/desktop/bar.png") 0 0/calc(1*var(--p)) 100% repeat-x;image-rendering:pixelated}
-#go{position:absolute;left:0;top:0;width:calc(96*var(--p));height:100%;outline:0}#go:hover,#go:focus-visible{filter:brightness(1.1)}#go[aria-expanded=true]{filter:brightness(.82)}
-#tray{position:absolute;right:0;top:0;height:100%;padding:0 calc(13*var(--p)) 0 calc(86*var(--p));background:url("img/desktop/tray-bg.png") 0 0/calc(1*var(--p)) 100% repeat-x;image-rendering:pixelated}
-#clock{display:block;margin-top:calc(8*var(--p));white-space:nowrap;color:#fff;font:calc(11*var(--p))/calc(14*var(--p)) T11}
-#start{position:absolute;left:0;bottom:calc(30*var(--p));width:calc(220*var(--p));height:calc(44*var(--p));background:#fff;border:calc(2*var(--p)) solid #245ddb}
+#go{position:absolute;left:0;top:0;width:calc(98*var(--p));height:100%;outline:0}#go:hover,#go:focus-visible{filter:brightness(1.1)}#go[aria-expanded=true]{filter:brightness(.82)}
+#tray{position:absolute;right:0;top:0;height:100%;padding:0 calc(13*var(--p)) 0 calc(69*var(--p));background:url("img/desktop/tray-bg.png") 0 0/calc(1*var(--p)) 100% repeat-x;image-rendering:pixelated}
+#clock{display:block;margin-top:calc(8*var(--p));white-space:nowrap;color:#000;font:calc(11*var(--p))/calc(14*var(--p)) T11}
+#start{position:absolute;left:0;bottom:calc(30*var(--p));width:calc(220*var(--p));height:calc(44*var(--p));background:#fff;border:calc(2*var(--p)) solid #2a4dab}
 #start button{position:absolute;inset:calc(2*var(--p));padding-left:calc(42*var(--p));color:#000;font:bold calc(11*var(--p))/1 T11;outline:0}
 #start button:hover,#start button:focus-visible{background:#316ac5;color:#fff}
+/* окна XP: размеры в пикселях оригинала, масштаб задаёт --z */
+#tasks{position:absolute;left:calc(105*var(--p));right:calc(175*var(--p));top:0;height:100%;overflow:hidden}
+#tasks>div{display:flex;gap:3px;zoom:var(--z);padding-top:4px}
+#tasks button{flex:0 1 158px;min-width:0;height:24px;display:flex;align-items:center;padding:0 8px 0 11px;outline:0;border:solid #062868;border-width:0 1px;background:url("img/desktop/task.png") 0 0/1px 24px repeat-x;color:#fff;font:11px/14px T11;text-align:left}
+#tasks button.up{background-image:linear-gradient(#a5d3f5,#69a6e8 45%,#3f7fd0 50%,#3a6cc4);border-color:#3a66b8}#tasks button:hover{filter:brightness(1.12)}
+#tasks img{flex:none;width:18px;height:18px;margin-right:3px}#tasks .t{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.t{filter:url(#px)}
+/* дробный масштаб Windows (125%, 150%): порог рвёт буквы, поэтому обычная Tahoma */
+.frac .t{filter:none}.frac :is(.xw,.xf h4,#tasks button){font-family:var(--tah)}
+.xw{position:absolute;zoom:var(--z);display:flex;flex-direction:column;color:#000;font:11px/13px T11;text-align:left}
+.xw img{display:block;flex:none;image-rendering:pixelated;pointer-events:none}.xw button{color:inherit;font:inherit;text-align:left;outline:0}
+.xt{position:relative;flex:none;height:30px;margin:0 6px;background:url("img/desktop/w-title.png") 0 0/1px 30px repeat-x;touch-action:none}
+.xt::before,.xt::after{content:"";position:absolute;top:0;width:6px;height:30px;background:url("img/desktop/w-tl.png");image-rendering:pixelated}.xt::before{left:-6px}.xt::after{right:-6px;background-image:url("img/desktop/w-tr.png")}
+.xt>img{position:absolute;left:1px;top:7px}.xt .n{position:absolute;left:21px;right:80px;top:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;font:bold 13px/17px "Trebuchet MS","Fira Sans",sans-serif;text-shadow:1px 1px #12308c}
+.xt nav{position:absolute;right:0;top:6px;display:flex;gap:2px}.xt nav button{width:21px;height:21px;background:var(--i)}.xt nav button:hover{filter:brightness(1.18)}.xt nav button:active{filter:brightness(.8)}
+.xw.back .xt{filter:saturate(.75) brightness(1.18)}
+.xb{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:solid #254394;border-width:0 1px 1px;margin:0 3px 3px;box-shadow:-1px 0 #5e89cb,1px 0 #5e89cb,0 1px #5e89cb,-1px 1px #5e89cb,1px 1px #5e89cb,-2px 0 #84b0df,2px 0 #84b0df,0 2px #84b0df,-2px 2px #84b0df,2px 2px #84b0df,-3px 0 #3262bd,3px 0 #3262bd,0 3px #3262bd,-3px 3px #3262bd,3px 3px #3262bd}
+.xm,.xo,.xa{flex:none;display:flex;align-items:center;background:linear-gradient(90deg,#f9f9f9,#e4e2e7);border-bottom:1px solid #d6d5d9}
+.xm{height:23px;padding-left:9px;gap:16px}.xm img{margin-left:auto;height:22px}
+.xo{height:40px;border-top:1px solid #fff;padding-left:9px}.xo button{display:flex;align-items:center;height:32px}.xo button:not(:disabled):hover{filter:brightness(1.07)}.xo button:not(:disabled):active{transform:translate(1px,1px)}
+.xo i{width:1px;height:35px;background:#d6d5d9;margin:0 6px}.xo u{border:solid transparent;border-width:3px 3px 0;border-top-color:#000;margin:0 7px 0 8px}.xo :disabled .t{color:#a7a6aa}.xo u.d{border-top-color:#c4c3c8}
+.xa{height:24px;border:solid #fff;border-width:1px 0 0;padding-left:5px}.xa .f{flex:1;min-width:0;height:22px;margin-left:5px;display:flex;align-items:center;background:#fff;border:1px solid #a7a6aa;border-right:0;padding-left:3px}.xa .f .t{flex:1;margin-left:2px}.xa .g{display:flex;align-items:center;width:84px;border-left:1px solid #a7a6aa;padding-left:5px;height:22px}.xa .g .t{margin-left:3px}
+.xc{flex:1;min-height:0;display:flex;overflow:auto;background:#fff}
+.xl{flex:none;width:213px;margin:12px 0 0 12px}
+.xp{border:1px solid #ebe9ed;margin-bottom:15px}.xp h4{margin:0}.xp h4 button{display:flex;align-items:center;justify-content:space-between;width:100%;height:23px;padding:2px 6px 0 11px;background:#ebe9ed;font-weight:bold}.xp.shut h4 img{transform:scaleY(-1)}.xp.shut>div{display:none}
+.xp>div{padding:10px 11px 9px}.xp a,.xp p{display:flex;gap:4px;margin:0 0 2px;min-height:18px;align-items:center;color:#000;text-decoration:none}.xp a:hover .t{text-decoration:underline}
+#desk .xp a[role=button],#desk .xp a[role=button] *{cursor:url("img/cursors/hand.png") 5 0,pointer}.xp .d{padding:9px 12px}
+.xf{flex:1;min-width:0;padding:4px 0 10px 16px}.xf h4{margin:0 0 8px;padding:0 0 1px 13px;font:bold 11px/13px T11;border-bottom:1px solid;border-image:linear-gradient(90deg,#71b1ea,#fff 298px) 1}
+.xg{display:flex;flex-wrap:wrap;margin-bottom:12px;gap:4px 8px}.xf>.xg:first-child{margin-top:8px}
+.xi{display:flex;align-items:center;width:210px;height:66px;padding-left:16px;margin:0;gap:3px}.xi .on{display:none}.xi:focus .on{display:block}.xi:focus .off{display:none}
+.xi span{padding:1px 2px}.xi:focus .l{background:#316ac5;color:#fff;outline:1px dotted #ce953a;outline-offset:-1px}.xi small{display:block;font:inherit;color:#8a8a8a}
+.xe{padding:14px 13px;color:#6a6a6a}
+.xv{flex:1;min-height:0;background:#000;display:flex;align-items:center;justify-content:center;color:#c8c8c8}.xv video{width:100%;height:100%;outline:0}
 #task{position:fixed;left:round(calc(9*var(--u)),var(--d));bottom:round(calc(9*var(--u)),var(--d));padding:0 round(calc(10*var(--u)),var(--d));background:#000;border:round(calc(2*var(--u)),var(--d)) solid #5a5a5a}
 #full{position:fixed;inset:0;background:#000;touch-action:pan-y pinch-zoom;outline:0}
 #full .b{position:absolute}#full .x{right:0;top:0;padding:round(calc(4*var(--u)),var(--d)) round(calc(14*var(--u)),var(--d));font-size:calc(20*var(--u))}#full .p,#full .n{top:0;bottom:0;margin:auto 0;height:round(calc(70*var(--u)),var(--d));padding:0 round(calc(14*var(--u)),var(--d));font-size:calc(30*var(--u));text-shadow:0 0 6px #000,0 0 6px #000}#full .p{left:0}#full .n{right:0}
@@ -191,11 +224,12 @@ a{color:#f0b450}
 <button id="task" class="b" hidden></button>
 <div id="dlg" role="dialog" aria-modal="true" aria-label="Quit" hidden><div><p>Quit Black Mesa: Classic?</p><nav></nav></div></div>
 <div id="desk" hidden>
-  <button class="ico" id="pc" aria-label="My Computer" style="--l:0;top:0"><img src="img/desktop/computer.png" alt="" draggable="false" class="off" style="--x:22;--y:2;--w:34;--h:34"><img src="img/desktop/computer-label.png" alt="" draggable="false" class="off" style="--x:5;--y:40;--w:68;--h:15"><img src="img/desktop/computer-sel.png" alt="" draggable="false" class="on" style="--x:22;--y:2;--w:34;--h:34"><img src="img/desktop/computer-label-sel.png" alt="" draggable="false" class="on" style="--x:5;--y:40;--w:68;--h:15"></button>
-  <button class="ico" id="run" aria-label="Black Mesa Classic" style="--l:0;top:calc(82*var(--p))"><img src="img/desktop/bmc.png" alt="" draggable="false" class="off" style="--x:23;--y:2;--w:32;--h:32"><img src="img/desktop/bmc-label.png" alt="" draggable="false" class="off" style="--x:11;--y:38;--w:56;--h:28"><img src="img/desktop/bmc-sel.png" alt="" draggable="false" class="on" style="--x:23;--y:2;--w:32;--h:32"><img src="img/desktop/bmc-label-sel.png" alt="" draggable="false" class="on" style="--x:11;--y:38;--w:56;--h:28"></button>
-  <button class="ico" id="bin" aria-label="Recycle Bin" style="left:auto;right:calc(12*var(--p));bottom:calc(48*var(--p))"><img src="img/desktop/bin.png" alt="" draggable="false" class="off" style="--x:21;--y:2;--w:34;--h:34"><img src="img/desktop/bin-label.png" alt="" draggable="false" class="off" style="--x:9;--y:40;--w:58;--h:15"><img src="img/desktop/bin-sel.png" alt="" draggable="false" class="on" style="--x:21;--y:2;--w:34;--h:34"><img src="img/desktop/bin-label-sel.png" alt="" draggable="false" class="on" style="--x:9;--y:40;--w:58;--h:15"></button>
+  <button class="ico" id="pc" aria-label="My Computer" style="--l:0;top:0"><img src="img/desktop/computer.png" alt="" draggable="false" class="off" style="--x:22;--y:2;--w:34;--h:34"><img src="img/desktop/computer-label.png" alt="" draggable="false" class="off" style="--x:2;--y:37;--w:74;--h:21"><img src="img/desktop/computer-sel.png" alt="" draggable="false" class="on" style="--x:22;--y:2;--w:34;--h:34"><img src="img/desktop/computer-label-sel.png" alt="" draggable="false" class="on" style="--x:5;--y:40;--w:68;--h:15"></button>
+  <button class="ico" id="run" aria-label="Black Mesa Classic" style="--l:0;top:calc(82*var(--p))"><img src="img/desktop/bmc.png" alt="" draggable="false" class="off" style="--x:23;--y:2;--w:32;--h:32"><img src="img/desktop/bmc-label.png" alt="" draggable="false" class="off" style="--x:8;--y:35;--w:62;--h:34"><img src="img/desktop/bmc-sel.png" alt="" draggable="false" class="on" style="--x:23;--y:2;--w:32;--h:32"><img src="img/desktop/bmc-label-sel.png" alt="" draggable="false" class="on" style="--x:11;--y:38;--w:56;--h:28"></button>
+  <button class="ico" id="bin" aria-label="Recycle Bin" style="left:auto;right:calc(12*var(--p));bottom:calc(48*var(--p))"><img src="img/desktop/bin.png" alt="" draggable="false" class="off" style="--x:21;--y:2;--w:34;--h:34"><img src="img/desktop/bin-label.png" alt="" draggable="false" class="off" style="--x:6;--y:37;--w:64;--h:21"><img src="img/desktop/bin-sel.png" alt="" draggable="false" class="on" style="--x:21;--y:2;--w:34;--h:34"><img src="img/desktop/bin-label-sel.png" alt="" draggable="false" class="on" style="--x:9;--y:40;--w:58;--h:15"></button>
+  <div id="wins"></div>
   <div id="start" hidden><button id="run2"><img src="img/desktop/bmc.png" alt="" draggable="false" style="--x:3;--y:2;--w:32;--h:32">Black Mesa Classic</button></div>
-  <div id="bar"><button id="go" aria-label="Start" aria-expanded="false"><img src="img/desktop/start.png" alt="" draggable="false" style="--x:0;--y:0;--w:96;--h:30"></button><div id="tray"><img src="img/desktop/tray.png" alt="" draggable="false" style="--x:0;--y:0;--w:85;--h:30"><span id="clock"></span></div></div>
+  <div id="bar"><button id="go" aria-label="Start" aria-expanded="false"><img src="img/desktop/start.png" alt="" draggable="false" style="--x:0;--y:0;--w:98;--h:30"></button><div id="tasks"><div></div></div><div id="tray"><img src="img/desktop/tray.png" alt="" draggable="false" style="--x:0;--y:0;--w:63;--h:30"><span id="clock"></span></div></div>
 </div>
 <div id="full" role="dialog" aria-modal="true" aria-label="Picture" tabindex="-1" hidden></div>
 
@@ -410,7 +444,7 @@ const ask=on=>{$("#dlg").hidden=!on;if(on)$("#dlg .b:last-child").focus();else $
 const menu=on=>{$("#start").hidden=!on;$("#go").setAttribute("aria-expanded",on)};
 const clock=()=>{const d=new Date();$("#clock").textContent=(d.getHours()%12||12)+":"+String(d.getMinutes()).padStart(2,"0")+(d.getHours()<12?" AM":" PM")};
 const pick=b=>document.querySelectorAll(".ico").forEach(i=>i.classList.toggle("sel",i===b));
-const desk=on=>{ menu(false); pick(null); clock(); $("#desk").hidden=!on; logoOn=!on; document.activeElement.blur(); };
+const desk=on=>{ menu(false); pick(null); clock(); $("#desk").hidden=!on; logoOn=!on; closeWins(); document.activeElement.blur(); };
 let starting=0;
 const launch=()=>{ if(starting)return; menu(false); pick($("#run")); $("#desk").classList.add("wait"); starting=setTimeout(()=>{ starting=0; $("#desk").classList.remove("wait"); snd("up"); desk(false); },2000); };
 setInterval(clock,5000);
@@ -420,6 +454,62 @@ $("#run").ondblclick=launch; $("#run").onkeydown=e=>{if(e.key==="Enter"){e.preve
 document.querySelectorAll(".ico").forEach(b=>b.onfocus=()=>pick(b));
 $("#desk").onpointerdown=e=>{ pick(e.target.closest(".ico")); if(e.target.closest("#go"))return; if(!e.target.closest("#start"))menu(false); };
 $("#go").onclick=()=>menu($("#start").hidden);
+$("#pc").ondblclick=()=>explorer("pc"); $("#pc").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();explorer("pc")}};
+
+/* ---------- окна рабочего стола ---------- */
+const DI="img/desktop/", im=(n,c="")=>`<img src="${DI}${n}.png" alt="" draggable="false" class="${c}">`, tx=(s,c="")=>`<span class="t ${c}">${s}</span>`;
+const wins=[]; let zTop=1;
+const topWin=()=>wins.filter(w=>!w.el.hidden).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0];
+const zoom=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z"))||1;
+const area=()=>({w:innerWidth/zoom(),h:innerHeight/zoom()-30});
+function front(){ const t=topWin(); wins.forEach(w=>{ w.el.classList.toggle("back",w!==t); w.task.classList.toggle("up",w!==t); }); }
+function raise(w){ w.el.hidden=false; if(topWin()!==w||!w.el.style.zIndex)w.el.style.zIndex=++zTop; front(); }
+function put(w){ const a=area(), s=w.el.style, W=w.max?a.w:Math.min(w.w,a.w), H=w.max?a.h:Math.min(w.h,a.h); if(!w.max){ w.x=Math.max(60-W,Math.min(w.x,a.w-60)); w.y=Math.max(0,Math.min(w.y,a.h-30)); }
+  s.left=(w.max?0:w.x)+"px"; s.top=(w.max?0:w.y)+"px"; s.width=W+"px"; s.height=H+"px"; }
+function fitWins(){ wins.forEach(put); }
+function closeWins(){ [...wins].forEach(w=>w.close()); }
+function xpWin(o){ const e=el("section","xw"), w={...o,el:e,max:false}, a=area(); e.setAttribute("role","dialog");
+  w.x=Math.min(o.x+wins.length*24,Math.max(0,a.w-o.w)); w.y=Math.min(o.y+wins.length*24,Math.max(0,a.h-o.h));
+  e.innerHTML=`<div class="xt">${im("pc16")}<span class="n t"></span><nav><button aria-label="Minimize" style="--i:url(${DI}w-min.png)"></button><button aria-label="Maximize" style="--i:url(${DI}w-max.png)"></button><button aria-label="Close" style="--i:url(${DI}w-close.png)"></button></nav></div><div class="xb"></div>`;
+  w.body=e.querySelector(".xb"); w.task=el("button"); $("#tasks>div").append(w.task);
+  w.name=(t,i)=>{ e.setAttribute("aria-label",t); e.querySelector(".n").textContent=t; e.querySelector(".xt>img").src=DI+i+".png"; w.task.innerHTML=im(i)+tx(esc(t)); };
+  w.close=()=>{ e.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load()}); e.remove(); w.task.remove(); const i=wins.indexOf(w); if(i>=0)wins.splice(i,1); front(); };
+  const [mi,ma,cl]=e.querySelectorAll("nav button"), full=()=>{w.max=!w.max;put(w)};
+  mi.onclick=()=>{e.hidden=true;front()}; ma.onclick=full; cl.onclick=w.close; w.task.onclick=()=>{ if(!e.hidden&&topWin()===w){e.hidden=true;front()} else raise(w); };
+  e.addEventListener("pointerdown",()=>raise(w));
+  const T=e.querySelector(".xt"); T.ondblclick=v=>{if(!v.target.closest("nav"))full()};
+  T.onpointerdown=v=>{ if(v.button||w.max||v.target.closest("nav"))return; const z=zoom(),x=v.clientX/z-w.x,y=v.clientY/z-w.y; T.setPointerCapture(v.pointerId);
+    T.onpointermove=m=>{w.x=m.clientX/z-x;w.y=m.clientY/z-y;put(w)}; T.onpointerup=T.onpointercancel=()=>{T.onpointermove=null}; };
+  $("#wins").append(e); wins.push(w); put(w); raise(w); return w; }
+
+/* что лежит в «My Computer». video: файл из папки videos/ */
+const FS={
+  pc:{name:"My Computer",icon:"pc16",info:"System Folder",groups:[["Files Stored on This Computer",["shared","bmc"]],["Hard Disk Drives",["c"]]]},
+  shared:{name:"Shared Documents",icon:"p-shared",big:"folder",up:"pc",items:[]},
+  bmc:{name:"Black Mesa Classic",icon:"p-shared",big:"folder",up:"pc",items:["wgh"]},
+  c:{name:"Local Disk (C:)",icon:"p-shared",big:"drive",up:"pc",info:"Local Disk",items:[]},
+  docs:{name:"My Documents",icon:"p-docs",up:"pc",items:[]},
+  wgh:{name:"wgh.mp4",icon:"p-video",big:"video",type:"Video file",video:"videos/wgh.mp4"},
+};
+function explorer(id){ const w=xpWin({x:88,y:42,w:800,h:600}), hist=[id]; let at=0;
+  const go=k=>{ if(FS[k].video)return movie(k); if(k===hist[at])return; hist.splice(++at,99,k); show(); };
+  function show(){ const k=hist[at], f=FS[k]; w.name(f.name,f.icon);
+    const pane=(t,b)=>`<div class="xp"><h4><button>${tx(t)}${im("w-chev")}</button></h4>${b}</div>`, row=(i,t,to)=>`<a${to?` role="button" tabindex="0" data-to="${to}"`:""}>${im(i)}${tx(t)}</a>`;
+    const tile=k=>{const f=FS[k];return `<button class="xi" data-to="${k}">${im(f.big,"off")}${im(f.big+"-sel","on")}<span class="l"><span class="t" style="padding:0;display:block">${esc(f.name)}</span>${f.type?`<small class="t">${f.type}</small>`:""}</span></button>`}, grid=L=>`<div class="xg">${L.map(tile).join("")}</div>`;
+    const off=(c)=>c?"":" disabled", places=[["p-net","My Network Places"],["p-docs","My Documents","docs"],["p-shared","Shared Documents","shared"],["p-set","Control Panel"]].filter(p=>p[2]!==k);
+    if(k!=="pc")places.unshift(["pc16","My Computer","pc"]);
+    w.body.innerHTML=`<div class="xm">${["File","Edit","View","Favorites","Tools","Help"].map(x=>tx(x)).join("")}${im("w-logo")}</div>
+<div class="xo"><button data-a="back"${off(at)}>${im(at?"t-back":"t-back-off")}<span class="t" style="margin-left:3px">Back</span><u class="${at?"":"d"}" style="margin:0 9px 0 11px"></u></button><button data-a="fwd" aria-label="Forward"${off(at<hist.length-1)}>${im(at<hist.length-1?"t-fwd":"t-fwd-off")}<u class="${at<hist.length-1?"":"d"}"></u></button><button data-a="up" aria-label="Up"${off(f.up)} style="margin-left:4px">${im("t-up")}</button><i></i>${im("t-search")}<span class="t" style="margin:0 10px 0 3px">Search</span>${im("t-folders")}<span class="t" style="margin:0 4px 0 3px">Folders</span><i></i>${im("t-views")}<u style="margin-left:3px"></u></div>
+<div class="xa">${tx("Address")}<div class="f">${im(f.icon)}${tx(esc(f.name))}${im("w-drop")}</div><div class="g">${im("w-go")}${tx("Go")}</div></div>
+<div class="xc"><div class="xl">${k==="pc"?pane("System Tasks","<div>"+row("p-info","View system information")+row("p-prog","Add or remove programs")+row("p-set","Change a setting")+"</div>"):""}${pane("Other Places","<div>"+places.map(p=>row(...p)).join("")+"</div>")}${pane("Details",`<div class="d"><b class="t" style="display:block">${esc(f.name)}</b>${tx(f.info||"File Folder")}</div>`)}</div>
+<div class="xf">${f.groups?f.groups.map(([t,L])=>`<h4>${tx(t)}</h4>`+grid(L)).join(""):f.items.length?grid(f.items):`<div class="xe">${tx("This folder is empty.")}</div>`}</div></div>`; }
+  const act={back:()=>{at--;show()},fwd:()=>{at++;show()},up:()=>go(FS[hist[at]].up)};
+  w.body.onclick=e=>{ const a=e.target.closest("[data-a]"), h=e.target.closest(".xp h4 button"), t=e.target.closest("[data-to]"); if(a)act[a.dataset.a](); else if(h)h.closest(".xp").classList.toggle("shut"); else if(t&&(t.matches("a")||!e.detail))go(t.dataset.to); };
+  w.body.ondblclick=e=>{ const t=e.target.closest(".xi"); if(t)go(t.dataset.to); };
+  w.body.onkeydown=e=>{ if(e.key==="Enter"&&e.target.matches("a[data-to]"))go(e.target.dataset.to); if(e.key==="Backspace"&&FS[hist[at]].up){e.preventDefault();act.up()} };
+  show(); return w; }
+function movie(k){ const f=FS[k], w=xpWin({x:180,y:90,w:648,h:393}); w.name(f.name,f.icon); const b=el("div","xv"), v=el("video"); w.body.append(b); b.append(v);
+  v.controls=v.autoplay=v.playsInline=true; v.onerror=()=>{ if(v.getAttribute("src"))b.innerHTML=tx("This video could not be loaded."); }; v.src=f.video; return w; }
 /* статья: видео играет на месте, картинки открываются поверх сайта */
 $("#page").addEventListener("click",e=>{ const v=e.target.closest(".vid[data-src]"), m=e.target.closest("img.pic");
   if(m) return viewer([...document.querySelectorAll("#page img.pic:not(.miss)")].map(x=>x.dataset.full||x.src),[...document.querySelectorAll("#page img.pic:not(.miss)")].indexOf(m));
@@ -436,7 +526,7 @@ $("#ver").textContent=CFG.version;
 
 /* ---------- клавиатура: стрелки, подчёркнутая буква, Esc ---------- */
 addEventListener("keydown",e=>{ if(e.ctrlKey||e.altKey||e.metaKey)return;
-  if(e.key==="Escape"){ if(!$("#full").hidden)closePic(); else if(!$("#desk").hidden){if($("#start").hidden)launch();else menu(false)} else if(!$("#dlg").hidden)ask(false); else if(cur)back(); return; }
+  if(e.key==="Escape"){ if(!$("#full").hidden)closePic(); else if(!$("#desk").hidden){if(!$("#start").hidden)menu(false);else if(topWin())topWin().close();else launch()} else if(!$("#dlg").hidden)ask(false); else if(cur)back(); return; }
   if(!$("#full").hidden){ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d&&shown.length>1){e.preventDefault();flip(d)} return; }
   if(!$("#desk").hidden)return;
   const root=!$("#dlg").hidden?$("#dlg"):cur?$("#page"):$("#main"); if(root.hidden)return;
@@ -446,7 +536,7 @@ addEventListener("keydown",e=>{ if(e.ctrlKey||e.altKey||e.metaKey)return;
 
 /* ---------- логотип: чёткие буквы + размытые «призраки», ход в 3 раза шире ---------- */
 const cv=$("#logo"),cx=cv.getContext("2d"),NAME="BLACK MESA CLASSIC"; let logoOn=true,W,k,last=0;
-function units(){ const R=document.documentElement.style,d=devicePixelRatio||1; R.setProperty("--u",U()+"px"); R.setProperty("--d",1/d+"px"); R.setProperty("--p",Math.max(1,Math.round(innerHeight/768*d))/d+"px"); }
+function units(){ const R=document.documentElement.style,d=devicePixelRatio||1; R.setProperty("--u",U()+"px"); R.setProperty("--d",1/d+"px"); const z=Math.max(1,Math.round(innerHeight/768*d))/d; R.setProperty("--p",z+"px"); R.setProperty("--z",z); document.documentElement.classList.toggle("frac",d%1!==0); if(window.fitWins)fitWins(); }
 function size(){ units(); place(); { const u=U(),d=devicePixelRatio||1; document.documentElement.style.setProperty("--o",mode()!=="D"?"0px":Math.round(Math.max(0,Math.min((innerHeight/u-480)/2,70))*u*d)/d+"px"); } k=U()*Math.min(2,devicePixelRatio||1); cv.width=innerWidth*Math.min(2,devicePixelRatio||1); cv.height=(mode()==="D"?135:100)*k; W=cv.width/k;
   if(cur)tf(HX(),HY(),1); draw(performance.now(),true); }
 function glyphs(cxm,pitch,font,y,sy,blur,col,fat){ cx.font=font; cx.textAlign="center"; cx.textBaseline="alphabetic";
